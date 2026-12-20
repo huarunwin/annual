@@ -17,11 +17,9 @@ button{font:inherit;border:0;background:none;padding:10px 0}
 a:hover,button:hover,a:focus-visible,button:focus-visible{color:var(--gold)}
 header,.foot{display:flex;align-items:center;justify-content:space-between;left:0;right:0;padding:0 6vw;letter-spacing:.09em;font-size:14px}
 header{--hb:#081e29;position:fixed;top:0;z-index:3;height:66px;background:linear-gradient(color-mix(in srgb,var(--hb) 96%,transparent),color-mix(in srgb,var(--hb) 86%,transparent) 62%,transparent);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);padding-bottom:6px;transition:color .3s}
-header.light{color:#0b3937}header.light #folio{color:#994321}header.light .brand img{box-shadow:0 1px 4px #0b393733}
 .brand{font-weight:600;font-size:17px;display:flex;align-items:center;gap:9px}
 .brand img{display:block;flex:none;border-radius:6.5px;box-shadow:0 2px 6px #0005,0 0 0 1px #ffffff1a}
 .foot{position:absolute;bottom:3svh;color:#ffecd4}
-.foot-next{display:flex;align-items:center;gap:24px}
 /* Let tall sections grow so their full contents remain scrollable between snap points. */
 section{position:relative;min-height:100svh;scroll-snap-align:start;scroll-snap-stop:always;isolation:isolate}
 .kicker,small,.num,.date{font-size:12px;font-weight:500;letter-spacing:.16em;font-variant-numeric:tabular-nums}
@@ -37,9 +35,6 @@ aside{width:100%;height:3px;z-index:4;background:#e99d54;transform:scaleX(0);tra
 background:radial-gradient(ellipse at 5% 4%,var(--shade),transparent 68%),var(--base)}
 .page:before{content:"";position:absolute;pointer-events:none;inset:0;z-index:-1;opacity:.26;background-image:radial-gradient(currentColor .6px,transparent .9px);background-size:29px 29px;mask-image:linear-gradient(100deg,transparent 45%,#000)}
 .page:after{content:"";pointer-events:none;position:absolute;z-index:-1;inset:0;background:radial-gradient(ellipse 34vw 28vw at 99% -11vw,transparent 92%,var(--rule) 92.15%,transparent 92.45% 95%,var(--rule) 95.15%,transparent 95.45% 99%,var(--rule) 99.15%,transparent 99.5%);opacity:.55}
-.paper{--base:#f5eedc;--shade:#e4e4c9;--accent:#994321;--dim:#3d5150;--rule:#19393336;color:#0b3937}
-.paper:before{opacity:.12}
-.paper:after{opacity:.26}
 .ember{--shade:#713a31;--base:#271824;--accent:#ffc192;--dim:#eed3ca}
 .gold{--shade:#664634;--base:#171f28;--accent:#ffda92}
 .space{--shade:#363268;--base:#131629;--accent:#dfceff}
@@ -58,8 +53,10 @@ h2{font:500 clamp(36px,4.35vw,80px)/1.22 var(--serif);margin:0 0 20px;text-wrap:
 h3{font-size:clamp(18px,1.55vw,26px);font-weight:570;margin:0 0 8px;letter-spacing:.015em}
 .page p{font-size:clamp(15px,1.17vw,20px);color:var(--dim);margin:10px 0;line-height:1.88;text-wrap:pretty}
 .nw{white-space:nowrap}
-.page a:hover,.page button:hover,.page summary:hover{color:var(--accent);text-decoration:underline;text-underline-offset:5px}
-.page .foot{color:inherit;font-size:13px}
+.page a:hover,.page button:hover,.page summary:hover{color:var(--accent);text-decoration:none}
+.page a:focus-visible,.page button:focus-visible,.page summary:focus-visible{color:var(--accent);text-decoration:none;outline:1px solid color-mix(in srgb,var(--accent) 70%,transparent);outline-offset:4px;border-radius:4px}
+.page .foot{justify-content:flex-end;gap:24px;color:inherit;font-size:13px}
+.foot .next-page{display:grid;place-items:center;width:44px;height:44px;margin:-11px -12px -11px 0;font-size:22px;line-height:1;letter-spacing:0}
 .notes,.page .caption{font-size:13px;line-height:1.72;color:var(--dim)}
 .notes{margin-top:clamp(20px,3.4vh,54px)}
 .source,summary{color:var(--accent)}
@@ -69,7 +66,7 @@ article{padding:18px 0;border-top:1px solid var(--rule)}
 article:last-child{padding-bottom:0}
 article h3{display:inline}article time{margin-right:16px}
 article p:last-child{margin-bottom:0}
-#alerts article{padding:13px 0}#alerts article p{margin:6px 0 0}
+#airport-exits article{padding:13px 0}#airport-exits article p{margin:6px 0 0}
 .month,.word,.keyword,.jumbo,.transfer{font:italic clamp(56px,8vw,140px)/1.1 var(--serif);color:var(--accent);letter-spacing:-.055em;margin:0 0 22px}
 .month{font-size:clamp(100px,13vw,228px);line-height:.9}
 .month sup{font-size:.23em;margin-left:12px}
@@ -90,34 +87,47 @@ article p:last-child{margin-bottom:0}
 .orbit svg:nth-of-type(-n+2){top:4%}
 .orbit svg:nth-of-type(n+3){bottom:4%}
 .orbit svg:first-of-type,.orbit svg:last-of-type{stroke:var(--c1)}
-.rows img,.chip img,.archiveArt img,.winner img{aspect-ratio:1;border-radius:23%;display:block;object-fit:contain}
+.connections{display:none}
+.rows img,.chip img,.archiveArt>*,.winner img{aspect-ratio:1;border-radius:23%;display:block;object-fit:contain}
 time{color:var(--accent);font-size:13px}
-.moments .split{grid-template-columns:minmax(0,.62fr) minmax(0,1fr);gap:6%}
-#timeline-2{--shade:#f2d9c2;--base:#f7efdf}
-.period{color:var(--accent);font-size:15px;letter-spacing:.16em;margin-bottom:20px}
-.timeline{list-style:none;padding:0;margin:0}
-.timeline li{display:grid;grid-template-columns:76px 1fr}
-.timeline time{padding-top:2px;font-size:15px;letter-spacing:.05em}
-.timeline li>div{position:relative;border-left:1px solid var(--rule);padding:0 0 clamp(12px,2vh,26px) 24px}
-.timeline li:last-child>div{border-color:transparent;padding-bottom:0}
-.timeline li>div:before{position:absolute;content:"";top:.45em;left:-5px;background:var(--accent);width:9px;height:9px;border-radius:50%}
-.timeline h3{font-size:clamp(17px,1.42vw,23px);margin:0}
-.timeline p{font-size:clamp(14px,1.08vw,18px);line-height:1.55;margin:4px 0 0}
 .quotes small{display:block;margin-top:5px;line-height:1.55;color:var(--dim);font-size:13px;letter-spacing:.01em;font-weight:400}
 .rows{list-style:none;padding:0;margin:0;font-size:clamp(15px,1.18vw,20px)}
-.rows a{display:grid;grid-template-columns:26px auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:clamp(5px,.85vh,12px) 0;border-bottom:1px solid var(--rule)}
-.rows img{width:clamp(30px,4.3vh,48px)}
+.rows li{display:grid;grid-template-columns:26px auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:clamp(5px,.85vh,12px) 0;transition:color .2s ease,background .2s ease}
+.rows a{color:inherit;text-decoration:none}
+.rows a.rankMeta{grid-column:1/3;display:flex;align-items:center;gap:14px}
+.rows a.rankScore{grid-column:4;display:block;text-align:right}
+.rows .copyable,.winner .copyable{cursor:text;user-select:text;-webkit-user-select:text}
+.rows li:hover{background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 12%,transparent),transparent 86%);border-radius:9px}
+.rows a:hover{background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 12%,transparent),transparent 86%);border-radius:9px}
+.rows img{width:clamp(30px,4.3vh,48px);transition:transform .2s ease,filter .2s ease}
+.rows a:hover img{transform:translateY(-1px);filter:drop-shadow(0 4px 8px color-mix(in srgb,var(--accent) 22%,transparent))}
 .rows b{font-size:.9em;font-variant-numeric:tabular-nums;font-weight:450;color:var(--dim)}
 .rows i{font:italic 16px Georgia;color:var(--dim)}
 .rows li:first-child :is(i,b),.rows li:first-child span{color:var(--accent)}
 .rows li:first-child span{font-weight:650}
-.winner a{margin:30px 0;display:flex;align-items:center;gap:1.4vw;font-size:clamp(22px,2.1vw,42px);font-weight:550}
+.winner{align-items:center;gap:1.4vw}
+.winner a{display:flex;align-items:center;font-size:clamp(22px,2.1vw,42px);font-weight:550}
+.winner .winnerIcon{flex:none}
+.winner .winnerScore{margin-left:auto}
 .winner img{width:min(8vw,142px);filter:drop-shadow(0 12px 24px #06131e55)}
 .winner em{display:block;font:italic 20px Georgia;color:var(--accent);margin-bottom:8px}
+.winner,.winner b{display:none}
+#top .winner{display:flex}
 .platformTitle{display:flex;gap:22px;align-items:center;margin-bottom:20px}
 .platformTitle h2{font:normal clamp(55px,6.2vw,112px)/1 Georgia;letter-spacing:-.035em;margin:0}
-.platformTitle span{font-size:13px;line-height:1.5;letter-spacing:.09em;color:var(--accent)}
+.platformTitle>span{font-size:13px;line-height:1.5;letter-spacing:.09em;color:var(--accent)}
+.platformTitle span span{display:block}
 .platform .split>div+div{text-align:center}
+@media(min-width:761px){
+ .platformTitle h2{font-size:clamp(55px,6.2vw,min(9svh,112px))}
+ .platform .rows a{padding-block:clamp(2px,2svh - 13px,10px)}
+ .page.content-compact .eyebrow{margin-bottom:clamp(12px,2svh,24px)}
+ .page.content-compact .notes{margin-top:clamp(12px,2svh,24px)}
+ .page.content-compact .platformTitle{margin-bottom:clamp(10px,1.6svh,20px)}
+ /* Keep the vertical padding on the links so the rows stay easy to click. */
+ .page.content-compact .rows li{padding-block:0}
+ .page.content-compact .rows a{padding-block:clamp(4px,1.5svh - 7px,10px)}
+}
 .shot{display:block}
 .shot img{display:block;max-height:37vh;max-width:100%;margin:auto;border-radius:10px;filter:drop-shadow(0 14px 17px #06131e40)}
 .shot img{aspect-ratio:auto 1440/900}
@@ -152,7 +162,7 @@ time{color:var(--accent);font-size:13px}
 .bars i:after{content:"";display:block;width:var(--w);background:var(--accent);height:100%;border-radius:10px}
 .bars b{text-align:right;font:22px Georgia}
 .portraits,.wall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3.8%;text-align:center;margin-top:38px}
-.portraits img,.wall img,.quotes img{border-radius:50%;object-fit:cover;aspect-ratio:1}
+.portraits img,.wall img,.quotes img,#reality blockquote img{border-radius:50%;object-fit:cover;aspect-ratio:1}
 .portraits img{width:min(14vw,21vh);margin:0 auto 16px}
 .portraits h3{font:normal clamp(22px,2.2vw,42px) Georgia}
 .portraits b{color:var(--accent);font-size:14px}
@@ -162,7 +172,13 @@ blockquote>span:first-child{font:84px/1 Georgia;height:44px;margin-bottom:8px;co
 blockquote footer{display:flex;align-items:center;gap:16px;margin-top:auto;padding-top:30px;font:16px system-ui}
 #huarun h2{text-indent:-.45em}
 .quotes img{width:56px}
-.archiveArt img{width:16%;filter:grayscale(.75)}
+#reality blockquote{margin-top:26px;font-size:clamp(20px,1.75vw,30px);line-height:1.55}
+#reality blockquote>span:first-child{font-size:56px;height:28px;margin-bottom:4px}
+#reality blockquote footer{padding-top:16px;gap:12px;font-size:15px}
+#reality blockquote img{width:46px}
+#reality blockquote small{display:block;margin-top:3px;line-height:1.45;color:var(--dim);font-size:12px;letter-spacing:.01em;font-weight:400}
+.archiveArt{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.archiveArt>*{width:100%;filter:grayscale(.75)}
 .wall{margin:0;gap:25px 8px}
 .wall img{width:min(8vw,12vh,140px);display:block;margin:0 auto 9px}
 .wall span{font:14px Georgia}
@@ -193,14 +209,45 @@ nav a{display:block;padding:11px 0;border-bottom:1px solid #ffffff29;font-size:1
 @media (prefers-reduced-motion:no-preference){
  .arrive .body{animation:appear .62s ease both}
  .arrive .bars i:after{animation:grow .85s ease-out both;transform-origin:left}
- .arrive .rows li{animation:appear .65s backwards}
- .arrive .rows li:nth-child(n+4){animation-delay:.1s}
- .arrive .rows li:nth-child(n+7){animation-delay:.2s}
+ .arrive :where(li,article,.metric,.wall a,.archiveArt>*,.shot,blockquote):first-child{--step:0}
+ .arrive :where(li,article,.metric,.wall a,.archiveArt>*,.shot,blockquote):nth-child(2){--step:1}
+ .arrive :where(li,article,.metric,.wall a,.archiveArt>*,.shot,blockquote):nth-child(3){--step:2}
+ .arrive :where(li,article,.metric,.wall a,.archiveArt>*,.shot,blockquote):nth-child(4){--step:3}
+ .arrive :where(li,article,.metric,.wall a,.archiveArt>*,.shot,blockquote):nth-child(5){--step:4}
+ .arrive :where(li,article,.metric,.wall a,.archiveArt>*,.shot,blockquote):nth-child(6){--step:5}
+ .arrive :where(li,article,.metric,.wall a,.archiveArt>*,.shot,blockquote):nth-child(7){--step:6}
+ .arrive :where(li,article,.metric,.wall a,.archiveArt>*,.shot,blockquote):nth-child(8){--step:7}
+ .arrive :where(li,article,.metric,.wall a,.archiveArt>*,.shot,blockquote):nth-child(9){--step:8}
+ .arrive :where(li,article,.metric,.wall a,.archiveArt>*,.shot,blockquote):nth-child(10){--step:9}
+ .arrive .rows li{animation:rise .48s ease calc(var(--step)*40ms) both}
+ .arrive .winner,.arrive .gallery .shot,.arrive .plot,.arrive .quotes blockquote,.arrive .archiveArt>*,.arrive .wall a{animation:float-in .62s ease var(--float-delay,0s) both}
+ .arrive :is(.gallery .shot,.quotes blockquote,.archiveArt>*,.wall a):nth-child(n+2){--float-delay:calc(20ms + var(--step)*80ms)}
+ .arrive .month,.arrive .keyword,.arrive .jumbo{animation:scale-in .7s ease both}
+ .arrive .metric,.arrive article{animation:rise .44s ease calc(var(--step)*65ms) both}
+ #overview.arrive .orbit svg{animation:scale-in .4s ease .1s both}
+ #overview.arrive .orbit strong{animation:scale-in .5s ease .54s both}
+ @media(max-width:760px){
+  .arrive .body{animation-duration:.5s}
+  #overview.arrive .connections path{animation:connect .38s ease-out .24s both}
+  #overview.arrive .connections circle{animation:illuminate .64s ease-out .38s both}
+  #overview.arrive .connections circle:nth-child(2){animation-delay:.45s}
+  #overview.arrive .connections circle:nth-child(3){animation-delay:.52s}
+  #overview.arrive .connections circle:nth-child(4){animation-delay:.59s}
+  .arrive .winner{animation-duration:.46s}
+  .arrive .rows li{animation:rise .4s ease calc(85ms + var(--step)*35ms) both}
+  .arrive .archiveArt>*,.arrive .wall a{animation:float-in .44s ease calc(var(--step)*45ms) both}
+  #end.arrive .body{animation-duration:.8s}
+ }
  @keyframes appear{from{opacity:.12;translate:0 16px}}
  @keyframes grow{from{transform:scaleX(0)}}
+ @keyframes connect{from{stroke-dashoffset:1}}
+ @keyframes illuminate{from{opacity:0;transform:rotate(-28deg) scale(1.16)}}
+ @keyframes rise{from{opacity:0;translate:0 14px}}
+ @keyframes float-in{from{opacity:0;translate:0 18px;scale:.96}}
+ @keyframes scale-in{from{opacity:0;scale:.9;translate:0 12px}}
 }
 @media(max-width:960px){
- .page{padding-inline:6vw}.split{gap:6%}.rows a{gap:9px}.moments .split{grid-template-columns:32% 63%;gap:5%}
+ .page{padding-inline:6vw}.split{gap:6%}.rows li{gap:9px}.rows a.rankMeta{gap:9px}
  .bars>div{font-size:14px;gap:10px}
 }
 @media(max-width:760px){
@@ -210,6 +257,7 @@ nav a{display:block;padding:11px 0;border-bottom:1px solid #ffffff29;font-size:1
  .page>.inner,#cover .intro,#end .inner{transform:none}
  .foot,.page .foot{bottom:23px}
  #cover .foot,#end .foot{bottom:3svh}
+ #cover .foot{justify-content:center}
  header{height:56px}.brand{font-size:15px}.tools{gap:13px;font-size:13px}#folio{font-size:10px}
  .kicker,small{font-size:10px}
  .page{padding:72px 6vw 74px}.foot,.page .foot{font-size:12px;bottom:23px}
@@ -218,44 +266,63 @@ nav a{display:block;padding:11px 0;border-bottom:1px solid #ffffff29;font-size:1
  .split>div,.newcomers>div{width:100%}
  h2{font-size:34px;margin-bottom:12px}.page p{font-size:15px;line-height:1.7}
  .notes,.page .caption{font-size:12px;line-height:1.6}.notes{margin-top:18px}
- .moments .split{gap:14px}
- .moments .split>div:first-child{display:flex;align-items:center;justify-content:space-between}
- .moments .heading{order:-1}.moments h2,.period{margin:0}
- .moments .heading p{display:none}
- .period{font-size:12px;letter-spacing:.04em}
- .timeline li{grid-template-columns:57px 1fr}
- .timeline li>div{padding:0 0 12px 14px}
- .timeline li>div:before{width:7px;height:7px;left:-4px}
- .timeline time{font-size:13px}
- .timeline h3{font-size:16px}
- .timeline p{font-size:14px;line-height:1.5;margin:3px 0 0}
- .moments .notes{margin-top:16px}
  article{padding:14px 0}article h3{font-size:17px}
- #choice .split>div:first-child>p{display:none}
- #choice article{padding-block:10px}
- #choice article p{margin-top:4px;line-height:1.55}
+ #client-lock .split>div:first-child>p{display:none}
+ #archive article{padding-block:clamp(8px,2svh - 3px,14px)}
+ #client-lock article{padding-block:10px}
+ #client-lock article p{margin-top:4px;line-height:1.55}
+ #reality .split{gap:12px}
+ #reality .heading p{margin-block:6px 0}
+ #reality blockquote{margin-top:12px;font-size:19px;line-height:1.48}
+ #reality blockquote>span:first-child{font-size:40px;height:20px;margin-bottom:2px}
+ #reality blockquote footer{padding-top:10px;gap:10px;font-size:14px}
+ #reality blockquote img{width:36px}
+ #reality article{padding-block:9px}
+ #reality article p{margin-top:4px;line-height:1.5}
  #growth .plot{height:100px;max-height:100px}
  #growth .rows{font-size:13px}
  #growth .rows a{padding:3px 0}
  #growth .rows img{width:27px}
- .metric{padding-top:9px;font-size:12px}.metric strong{font-size:36px}
- .stats{gap:14px;margin:14px 0}
- #numbers .split{gap:4px}
- .orbit{width:min(60vw,29svh);margin:4px auto}
+ #overview .heading p,.metric span{display:none}
+ #overview .split{display:grid;grid-template-columns:min(100%,clamp(280px,56svh,450px));justify-content:center;gap:0}
+ #overview .split>div:first-child{display:contents}
+ #overview .stats,#overview .split>div:last-child{grid-area:2/1;aspect-ratio:1;margin:0;container-type:inline-size}
+ #overview .split>div:last-child{position:relative;pointer-events:none}
+ #overview .stats{grid-template-columns:37.6% 37.6%;place-content:space-between;gap:0}
+ .metric{text-align:center;border:0;padding:0;font-size:clamp(12px,4cqw,16px);line-height:1.3}
+ .metric strong{font-size:10cqw;margin-bottom:1px}
+ .connections,.orbit{position:absolute;inset:0;width:100%;height:100%;margin:0}
+ .connections{display:block;fill:none;stroke:var(--c1)}
+ .connections path{stroke-dasharray:1;stroke-width:1.25}
+ .connections circle{stroke-width:3.1;transform-origin:center}
+ .connections circle:nth-child(1){opacity:.4}
+ .connections circle:nth-child(2){opacity:.7}
+ .connections circle:nth-child(4){stroke:var(--accent)}
+ .orbit{border:0;background:radial-gradient(circle closest-side,#f7b95524,transparent 52%)}
+ .orbit:before,.orbit:after{inset:33%;border:1px solid #ffcf8d66}
+ .orbit:after{inset:17%;border:1px solid #84f3df14}
+ .orbit strong{font-size:16cqw}
+ .orbit small{font:clamp(11px,3.6cqw,16px)/1.8 system-ui;color:var(--dim);letter-spacing:.15em}
+ .orbit svg{width:10%;padding:2%;background:#0a3039;border-color:#78d9ca80;stroke:var(--c1)}
+ .orbit svg:nth-of-type(odd){left:13.8%}
+ .orbit svg:nth-of-type(even){right:13.8%}
+ .orbit svg:nth-of-type(-n+2){top:20%}
+ .orbit svg:nth-of-type(n+3){bottom:20%}
  .month,.keyword{font-size:76px;margin-bottom:14px}.word{font-size:62px}
- .winner a{margin:10px 0;gap:16px}.winner img{width:64px}.winner em{font-size:16px}
- .rows{font-size:14px}.rows a{grid-template-columns:20px auto minmax(0,1fr) auto;gap:9px;padding:6px 0}.rows img{width:29px}
- .rows i{font-size:14px}.platformTitle{margin-bottom:12px}.platformTitle h2{font-size:46px}
- .platform .split{gap:14px}.platform .split>div+div{display:grid;grid-template-columns:30% 1fr;align-items:center;gap:5px 15px;text-align:left}
- .platform .gallery{grid-row:1/4;grid-column:1;margin:auto}.gallery img{max-height:146px}
- .platform .caption{margin:0;font-size:10px;order:3}.platform h3{font-size:16px;margin:0}
- .platform p{font-size:13px;margin:0;line-height:1.55}
- #ios .split>div+div{grid-template-columns:45% 1fr}
- .ios{padding:9px 0}.ios img{border-radius:4px}
- .gallery.ios .shot{width:36%}.gallery.ios .shot:nth-child(2){margin:0 -4%}
- #ios .caption{grid-column:1/-1;text-align:center}
- .platform:is(#macos,#linux,#windows) .split>div+div{grid-template-columns:40% 1fr}
- .gallery:not(.ios,.android) img{border-radius:4px}
+ .winner{display:flex}
+ .winner a{margin:10px 0;gap:min(3vw,16px);font-size:min(5.4vw,22px)}
+ .winner img{width:min(16vw,64px)}.winner em{font-size:16px}
+ .winner b{display:block;margin-left:auto;white-space:nowrap;font-size:min(4.2vw,17px);font-weight:600;font-variant-numeric:tabular-nums;color:var(--accent)}
+ .rows{font-size:14px}.rows li{grid-template-columns:20px auto minmax(0,1fr) auto;gap:9px;padding:6px 0}.rows a.rankMeta{gap:9px}.rows img{width:29px}
+ .rows i{font-size:14px}
+ .platformTitle{gap:min(4vw,22px);margin-bottom:12px;white-space:nowrap}
+ .platformTitle h2{font-size:min(10.5vw,46px)}
+ html.height-compact .page .platformTitle h2{margin-bottom:0}
+ .platformTitle span span{display:inline}
+ .platformTitle span span::before{content:"· "}
+ .platform .split>div+div{display:none}
+ .rows li:first-child{display:none}
+ #growth .plot,#growth .legend{display:none}
  .portraits{margin-top:24px}.portraits a{display:grid;text-align:left;grid-template-columns:20% 1fr;column-gap:16px}
  .portraits img{width:100%;grid-row:1/4;margin:0}.portraits p{font-size:14px;margin:6px 0 0}.portraits h3{margin-bottom:3px}
  .quotes{margin:26px 0;gap:30px}blockquote>span:first-child{font-size:58px;height:32px;margin-bottom:4px}
@@ -273,19 +340,42 @@ nav a{display:block;padding:11px 0;border-bottom:1px solid #ffffff29;font-size:1
  #growth h3{font-size:15px}
  .legend{margin:6px 0 2px;gap:4px 12px;font-size:11px}
  .plot{max-height:140px;margin-top:2px}.bars>div{padding:10px 0}.jumbo,.transfer{margin:14px 0}
+ #github .jumbo,#github .chip{display:none}
  nav{columns:1}dialog{padding:8px 22px 22px}
 }
 @media(max-width:760px) and (max-height:780px){
- #numbers{padding-block:58px 54px}
- #numbers .eyebrow,#numbers h2{margin-bottom:8px}
- #numbers h2{font-size:30px}
- #numbers p{font-size:14px;line-height:1.5;margin:6px 0}
- #numbers .stats{gap:8px 14px;margin:8px 0}
- #numbers .metric{padding-top:6px}
- #numbers .metric strong{font-size:30px;margin-bottom:2px}
- #numbers .orbit{width:min(55vw,26svh)}
- #numbers .notes{margin-top:10px}
+ #overview{padding-block:58px 54px}
+ #overview .eyebrow,#overview h2{margin-bottom:8px}
+ #overview h2{font-size:30px}
+ #overview .notes{margin-top:10px}
 }
+@media(max-width:760px) and (max-height:810px){
+ .platform .rows a{padding-block:clamp(2px,5svh - 34px,6px)}
+ .platform .winner img{width:52px}
+ .platform .split{gap:8px}
+ .platform .eyebrow,.platformTitle{margin-bottom:10px}
+}
+/* Keep short browser viewports stable while Safari's toolbar changes size. */
+html.height-compact .page{padding-block:72px 66px}
+html.height-compact .page h2{font-size:clamp(31px,3.8vw,64px);margin-bottom:13px}
+html.height-compact .page h3{font-size:clamp(16px,1.35vw,22px);margin-bottom:5px}
+html.height-compact .page p{font-size:clamp(14px,1.05vw,18px);line-height:1.62;margin-block:7px}
+html.height-compact .eyebrow{margin-bottom:18px}
+html.height-compact .rows a{padding-block:5px}
+html.height-compact .month{font-size:clamp(78px,10vw,180px);margin-bottom:14px}
+html.height-compact .keyword{font-size:clamp(78px,10vw,180px);margin-bottom:14px}
+html.height-compact .gallery{margin-block:6px 12px}
+html.height-compact .shot img{max-height:28vh}
+html.height-compact .notes{margin-top:14px}
+html.height-compact .page.content-compact .rows a{padding-block:4px}
+html.height-compact .page.content-compact .notes{font-size:12px;line-height:1.5}
+html.height-compact .page.content-compact .caption{margin-block:4px}
+html.height-compact .page.content-compact .gallery img{max-height:24vh}
+html.height-compact .page.content-compact .archiveArt{margin-block:10px}
+@media(max-width:760px){
+ html.height-compact .platform.content-compact .rows a{padding-block:2px}
+}
+html.height-compact #growth .plot,html.height-compact #growth .legend{display:none}
 @media(max-height:550px) and (orientation:landscape){header{height:52px}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto;scroll-snap-type:none}}
 
@@ -345,8 +435,8 @@ h1 span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(1
 </head>
 <body>
 <header><a class="brand" href="https://huarun.win/"><img src="/annual/2026/assets/brand/huayun-icon.svg" width="28" height="28" alt="">华润赢</a>
-<div class="tools"><span id="folio">01 / 18</span><button id="share">分享</button><button id="menu" aria-label="打开章节目录" aria-controls="contents" aria-expanded="false">目录　☰</button></div></header>
-<dialog id="contents" aria-label="章节目录"><form method="dialog"><button aria-label="关闭目录">关闭　×</button></form><nav><a href="#cover">01　封面</a><div><strong>这一年的墙</strong><a href="#numbers">02　一次连接的背后</a><a href="#timeline">03　上半年</a><a href="#timeline-2">04　下半年</a><a href="#spring">05　本地中转落幕</a><a href="#alerts">06　机场跑路</a><a href="#choice">07　年度关键词 · 封端</a></div><div><strong>这一年的工具</strong><a href="#top">08　年度关注榜</a><a href="#ios">09　iOS 关注榜</a><a href="#android">10　Android 关注榜</a><a href="#windows">11　Windows 关注榜</a><a href="#macos">12　macOS 关注榜</a><a href="#growth">13　30 天涨星榜</a><a href="#github">14　开源项目榜</a></div><div><strong>这一年的技术</strong></div><div><strong>这一年的人</strong><a href="#voices">15　Clash 正统之争</a><a href="#farewell">16　停更与归档</a></div><div><strong>华润赢这一年</strong><a href="#thanks">17　致每一位贡献者</a><a href="#end">18　新的一年</a></div></nav></dialog>
+<div class="tools"><span id="folio">01 / 16</span><button id="share">分享</button><button id="menu" aria-label="打开章节目录" aria-controls="contents" aria-expanded="false">目录　☰</button></div></header>
+<dialog id="contents" aria-label="章节目录"><form method="dialog"><button aria-label="关闭目录">关闭　×</button></form><nav><a href="#cover">01　封面</a><div><strong>这一年的墙</strong><a href="#overview">02　翻墙的背后</a><a href="#transit">03　本地中转落幕</a><a href="#airport-exits">04　机场跑路</a><a href="#client-lock">05　年度关键词 · 封端</a></div><div><strong>这一年的工具</strong><a href="#top">06　年度关注榜</a><a href="#ios">07　iOS 关注榜</a><a href="#android">08　Android 关注榜</a><a href="#windows">09　Windows 关注榜</a><a href="#github">10　开源项目榜</a><a href="#growth">11　30 天涨星榜</a></div><div><strong>这一年的技术</strong></div><div><strong>这一年的人</strong><a href="#reality">12　RPRX 痛斥 REALITY 误用</a><a href="#clash">13　Clash 正统之争</a><a href="#archive">14　停更与下架</a></div><div><strong>华润赢这一年</strong><a href="#thanks">15　致每一位贡献者</a><a href="#end">16　新的一年</a></div></nav></dialog>
 <dialog id="poster" aria-label="分享本页">
 <canvas width="1080" height="1440" aria-label="本页海报"></canvas>
 <img src="/annual/2026/assets/brand/annual-qr.svg" loading="eager" decoding="async" alt="">
@@ -354,7 +444,7 @@ h1 span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(1
 <div class="actions"><button id="copy">复制链接</button><a id="save" download>保存海报 ↓</a></div></div>
 <input aria-label="本页链接" id="address" readonly hidden></dialog>
 <main>
-<section data-title="2026翻墙年度报告" data-line="237 款翻墙客户端，陪我们走过这一年。" id="cover" aria-labelledby="title">
+<section data-title="2026翻墙年度报告" data-line="237 款翻墙客户端，陪我们走过这一年" id="cover" aria-labelledby="title">
 <canvas class="sky" aria-hidden="true"></canvas>
 <div class="intro">
 <div class="kicker">HUARUN.WIN　 /　 ANNUAL REVIEW</div>
@@ -363,94 +453,84 @@ h1 span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(1
 <img src="/annual/2026/assets/app-icons/clients-2026.webp" width="1152" height="1080" alt="">
 </button>
 <h1 id="title"><span>2026</span>翻墙年度报告</h1>
-<p>237 款翻墙客户端，陪我们走过这一年。</p>
+<p>237 款翻墙客户端，陪我们走过这一年</p>
 </div>
-<div class="foot"><a href="#numbers">开始阅读　↓</a></div>
+<div class="foot"><a href="#overview">开始阅读　↓</a></div>
 </section>
-<section id="numbers" class="page ocean" data-title="一次连接的背后" data-line="237 款翻墙应用、34 个翻墙服务端、6 款订阅工具、34 份规则配置，拼出每一次连接。" aria-label="一次连接的背后">
+<section id="overview" class="page ocean" data-title="翻墙的背后" data-line="每一次顺利翻墙，背后是数千名开发者的接力" aria-label="翻墙的背后">
       <div class="inner"><div class="eyebrow">01　/　这一年的墙 <span>2026</span></div>
-      <div class="body"><div class="split"><div><div class="heading"><h2>一次连接的背后</h2><p>订阅工具替你拉来最新节点；点一下连接，应用照着规则，把该出去的请求送往远端。</p></div><div class="stats"><div class="metric"><strong>237</strong>款翻墙应用</div><div class="metric"><strong>34</strong>个翻墙服务端</div><div class="metric"><strong>6</strong>款订阅工具</div><div class="metric"><strong>34</strong>份规则配置</div></div></div><div><div class="orbit"><strong>311<small>四类合计</small></strong><svg viewBox="0 0 24 24" aria-hidden="true"><title>翻墙应用</title><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M10 5h4M11 19h2"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><title>翻墙服务端</title><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><path d="M6 6.5h1M6 17.5h1M15 6.5h3M15 17.5h3"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><title>订阅工具</title><circle cx="5" cy="19" r="1.5"/><path d="M4 10a10 10 0 0 1 10 10M4 4a16 16 0 0 1 16 16"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><title>规则配置</title><path d="M3 6h3m5 0h10M3 12h10m5 0h3M3 18h5m5 0h8"/><circle cx="8.5" cy="6" r="2.5"/><circle cx="15.5" cy="12" r="2.5"/><circle cx="10.5" cy="18" r="2.5"/></svg></div></div></div></div><div class="notes"><a class="source" href="https://huarun.win/">华润赢目录 ↗</a></div></div>
-      <div class="foot"><a href="#cover">↑　上一页</a><a href="#timeline">下一页　↓</a></div>
+      <div class="body"><div class="split"><div><div class="heading"><h2>翻墙的背后</h2><p>每一次顺利翻墙，背后是数千名开发者的接力</p></div><div class="stats"><div class="metric"><strong>237</strong><span>款</span>翻墙客户端</div><div class="metric"><strong>34</strong><span>个</span>翻墙服务端</div><div class="metric"><strong>6</strong><span>个</span>订阅转换工具</div><div class="metric"><strong>34</strong><span>份</span>规则配置</div></div></div><div><svg class="connections" viewBox="-170 -170 340 340" aria-hidden="true"><path pathLength="4" d="M-106 -85 Q-90 -85 -75 -67 M106 -85 Q90 -85 75 -67 M-106 85 Q-90 85 -75 67 M106 85 Q90 85 75 67"/><g stroke-linecap="round" stroke-dasharray="0 1"><circle r="97" pathLength="92"/><circle r="87" pathLength="82"/><circle r="77" pathLength="73"/><circle r="67" pathLength="64"/></g></svg><div class="orbit"><strong>3,300+<small>翻墙开发者与团队</small></strong><svg viewBox="0 0 24 24" aria-hidden="true"><title>翻墙客户端</title><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M10 5h4M11 19h2"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><title>翻墙服务端</title><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><path d="M6 6.5h1M6 17.5h1M15 6.5h3M15 17.5h3"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><title>订阅转换工具</title><circle cx="5" cy="19" r="1.5"/><path d="M4 10a10 10 0 0 1 10 10M4 4a16 16 0 0 1 16 16"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><title>规则配置</title><path d="M3 6h3m5 0h10M3 12h10m5 0h3M3 18h5m5 0h8"/><circle cx="8.5" cy="6" r="2.5"/><circle cx="15.5" cy="12" r="2.5"/><circle cx="10.5" cy="18" r="2.5"/></svg></div></div></div></div><div class="notes"><a class="source" href="https://huarun.win/">华润赢目录 ↗</a></div></div>
+      <div class="foot"><a class="next-page" href="#transit" aria-label="下一页">↓</a></div>
     </section>
-<section id="timeline" class="page paper moments" data-title="上半年" data-line="客户端收紧，本地中转退场。" aria-label="上半年">
+<section id="transit" class="page ember" data-title="本地中转落幕" data-line="公网中转集中停摆，机场转向海外入口、直连或专线" aria-label="本地中转落幕">
       <div class="inner"><div class="eyebrow">01　/　这一年的墙 <span>2026</span></div>
-      <div class="body"><div class="split"><div><div class="period">01 — 06</div><div class="heading"><h2>上半年</h2><p>客户端收紧，本地中转退场。</p></div></div><div><ol class="timeline"><li><time datetime="2026-01-09">01.09</time><div><h3>五款 iPhone 应用支持 REALITY</h3><p>Project X 点名推荐，小火箭与 Loon 在列。</p></div></li><li><time datetime="2026-02-08">02.08</time><div><h3>老牌机场墙洞震荡更名</h3><p>DlerCloud 离线一周，换名 oixCloud 部分恢复。</p></div></li><li><time datetime="2026-03-31">03.31</time><div><h3>机场开始「封端」</h3><p>收紧通用订阅，好线路只留给自家应用。</p></div></li><li><time datetime="2026-04-02">04.02</time><div><h3>本地中转接连清退</h3><p>多张清退通知传开，限期断网或直接退款。</p></div></li><li><time datetime="2026-05-08">05.08</time><div><h3>快连恢复全球运营</h3><p>官方直言：本地可用性仍难保证。</p></div></li><li><time datetime="2026-06-08">06.08</time><div><h3>订阅链接可加密上锁</h3><p>Mihomo 支持 age 加密，无私钥打不开。</p></div></li></ol></div></div></div></div>
-      <div class="foot"><a href="#numbers">↑　上一页</a><a href="#timeline-2">下一页　↓</a></div>
+      <div class="body"><div class="split"><div><div class="heading"><h2>本地中转落幕</h2><p>公网中转停摆，低价本地入口退场</p></div></div><div><article><time>04.02</time><h3>连坐拔线，追溯倒查</h3><p>机房按整段 IP 清退，旧线路也被回查。</p></article><article><time>04.24</time><h3>宽带能用，流量超时</h3><p>移动流量频频超时，切回宽带才恢复。</p></article><article><time>04.16</time><h3>转向海外与直连</h3><p>国内中转难以维持，机场转向境外中转或直连。</p></article></div></div></div></div>
+      <div class="foot"><a class="next-page" href="#airport-exits" aria-label="下一页">↓</a></div>
     </section>
-<section id="timeline-2" class="page paper moments" data-title="下半年" data-line="协议换代，风波不断。" aria-label="下半年">
+<section id="airport-exits" class="page dusk" data-title="机场跑路" data-line="中转被拔、成本走高，多家服务失联或高风险" aria-label="机场跑路">
       <div class="inner"><div class="eyebrow">01　/　这一年的墙 <span>2026</span></div>
-      <div class="body"><div class="split"><div><div class="period">07 — 12</div><div class="heading"><h2>下半年</h2><p>协议换代，风波不断。</p></div></div><div><ol class="timeline"><li><time datetime="2026-07-06">07.06</time><div><h3>机场转向新协议 AnyTLS</h3><p>本地线路屡遭通报，新协议开始铺开。</p></div></li><li><time datetime="2026-08-31">08.31</time><div><h3>sing-box 推出官方桌面版</h3><p>登陆 Windows 与 Linux，iOS 换名 MT 回归。</p></div></li><li><time datetime="2026-09-13">09.13</time><div><h3>「经典回归」遭原作者否认</h3><p>Fndroid 直言不认识自称 Clash 回归的新应用。</p></div></li><li><time datetime="2026-10-30">10.30</time><div><h3>能 ping 通却连不上</h3><p>连续数日出现怪象：ICMP 正常，TCP 超时。</p></div></li><li><time datetime="2026-11-27">11.27</time><div><h3>Hysteria 披露贡献者被捕</h3><p>项目方证实，一名外部代码贡献者因此被捕。</p></div></li><li><time datetime="2026-12-15">12.15</time><div><h3>FlClash 换用新内核</h3><p>v0.9.6 四端切至 Concord，兼容旧配置。</p></div></li></ol></div></div></div></div>
-      <div class="foot"><a href="#timeline">↑　上一页</a><a href="#spring">下一页　↓</a></div>
+      <div class="body"><div class="split"><div><div class="heading"><h2>机场跑路</h2><p>年末风险集中出现，多家服务失联或高风险</p></div></div><div><article><time>02 月</time><h3>老牌震荡</h3><p>墙洞（DlerCloud）离线后更名，部分线路恢复。</p></article><article><time>07 月</time><h3>盛夏失联</h3><p>奈云、OKANC 等服务的官网与节点同时失联。</p></article><article><time>10 月</time><h3>转海承压</h3><p>EZYUN 宣布停运，海外中转成本继续上升。</p></article><article><time>11—12 月</time><h3>年末集中爆发</h3><p>多家服务被曝失联或高风险，出现节点全断仍照常收款的「软跑路」。</p></article></div></div></div></div>
+      <div class="foot"><a class="next-page" href="#client-lock" aria-label="下一页">↓</a></div>
     </section>
-<section id="spring" class="page ember" data-title="本地中转落幕" data-line="公网中转集中停摆，机场转向海外入口、直连或专线。" aria-label="本地中转落幕">
+<section id="client-lock" class="page ocean" data-title="年度关键词 · 封端" data-line="机场开始收紧通用订阅" aria-label="年度关键词 · 封端">
       <div class="inner"><div class="eyebrow">01　/　这一年的墙 <span>2026</span></div>
-      <div class="body"><div class="split"><div><div class="month">04<sup>月</sup></div><div class="heading"><h2>本地中转落幕</h2><p>公网中转集中停摆，低价本地入口渐成过去。</p></div></div><div><article><time>04.02</time><h3>连坐拔线，追溯倒查</h3><p>机房按整段 IP 清退，三个月内被通报线路一并倒查拔线。</p></article><article><time>04.24</time><h3>宽带能用，流量超时</h3><p>同一条路，不少移动用户蜂窝流量频频超时，切回宽带却能连。</p></article><article><time>后续</time><h3>退回海外与专线</h3><p>低价本地中转难以为继，机场转向海外入口、抗封锁直连或专线。</p></article></div></div></div></div>
-      <div class="foot"><a href="#timeline-2">↑　上一页</a><a href="#alerts">下一页　↓</a></div>
+      <div class="body"><div class="split"><div><div class="keyword">封端</div><div class="heading"><h2>不再给通用订阅</h2><p>好线路留给专版，第三方客户端越来越难用</p></div></div><div><article><time>现象</time><h3>专属应用取代通用订阅</h3><p>只给自家应用，更新来源也更难核验。</p></article><article><time>边界一</time><h3>客户端权限与凭据</h3><p>设备信息、剪贴板与订阅凭据都需要留意。</p></article><article><time>边界二</time><h3>客户端行为难以核验</h3><p>无法自由选择客户端，数据采集与上报行为更难核实。</p></article></div></div></div></div>
+      <div class="foot"><a class="next-page" href="#top" aria-label="下一页">↓</a></div>
     </section>
-<section id="alerts" class="page dusk" data-title="机场跑路" data-line="中转被拔、成本走高，年末两波预警点名 16 家失联或高风险。" aria-label="机场跑路">
-      <div class="inner"><div class="eyebrow">01　/　这一年的墙 <span>2026</span></div>
-      <div class="body"><div class="split"><div><div class="month">16<sup>家</sup></div><div class="heading"><h2>机场跑路</h2><p>中转被拔、成本走高；仅年末两波预警，就有 16 家被曝失联或高风险。</p></div></div><div><article><time>02 月</time><h3>老牌震荡</h3><p>墙洞（DlerCloud）大面积离线，一周后更名 oixCloud 部分恢复。</p></article><article><time>07 月</time><h3>盛夏失联</h3><p>奈云、OKANC 等多家官网与节点同时失联，续费警报拉响。</p></article><article><time>10 月</time><h3>转海承压</h3><p>多家小机场蒸发；EZYUN 宣布停运，坦言海外中转封锁拖垮资金链。</p></article><article><time>11—12 月</time><h3>年末集中爆发</h3><p>两波预警点名 16 家失联或高风险，甚至出现节点全断仍照常收款的「软跑路」。</p></article></div></div></div></div>
-      <div class="foot"><a href="#spring">↑　上一页</a><a href="#choice">下一页　↓</a></div>
-    </section>
-<section id="choice" class="page ocean" data-title="年度关键词 · 封端" data-line="买好订阅，却不再允许使用第三方客户端。" aria-label="年度关键词 · 封端">
-      <div class="inner"><div class="eyebrow">01　/　这一年的墙 <span>2026</span></div>
-      <div class="body"><div class="split"><div><div class="keyword">封端</div><div class="heading"><h2>不再给通用订阅</h2><p>买好订阅，还能不能用顺手的第三方客户端？今年越来越多机场堵死了这条路。</p></div></div><div><article><time>现象</time><h3>专属应用取代通用订阅</h3><p>只给自家应用，或把好线路留给专版；更新来源与数据行为更难独立核验。</p></article><article><time>边界一</time><h3>客户端权限与凭据</h3><p>专属端权限取决于实现，可能接触设备信息或剪贴板；订阅凭据需支持撤销。</p></article><article><time>边界二</time><h3>服务端连接元数据</h3><p>来源 IP、连接时间、流量与目标均属服务方可见范围，留存多久取决于对方。</p></article></div></div></div></div>
-      <div class="foot"><a href="#alerts">↑　上一页</a><a href="#top">下一页　↓</a></div>
-    </section>
-<section id="top" class="page gold" data-title="年度关注榜" data-line="近 90 天站内最受关注的十款应用，排第一的还是 Shadowrocket。" aria-label="年度关注榜">
+<section id="top" class="page gold" data-title="年度关注榜" data-line="近 90 天站内最受关注的十款应用，排第一的还是 Shadowrocket" aria-label="年度关注榜">
       <div class="inner"><div class="eyebrow">02　/　这一年的工具 <span>2026</span></div>
-      <div class="body"><div class="split"><div><div class="heading"><h2>年度关注榜</h2><p>近 90 天 · 全平台客户端 TOP 10</p></div><div class="winner"><a class="" href="https://huarun.win/apps/shadowrocket"><img src="/annual/2026/assets/app-icons/shadowrocket-20261011-v1.webp" loading="lazy" decoding="async" alt=""><span><em>NO. 01</em>Shadowrocket</span></a></div><p>这枚小火箭同时拿下了两张平台榜的头名——装得进 iPhone，也能顺手留在 Apple 芯片的 Mac 里。</p></div><div><ol class="rows"><li><a class="" href="https://huarun.win/apps/shadowrocket"><i>01</i><img src="/annual/2026/assets/app-icons/shadowrocket-20261011-v1.webp" loading="lazy" decoding="async" alt=""><span>Shadowrocket</span><b>31,558</b></a></li><li><a class="" href="https://huarun.win/apps/clash-verge-rev"><i>02</i><img src="/annual/2026/assets/app-icons/clash-verge-rev.webp" loading="lazy" decoding="async" alt=""><span>Clash Verge Rev</span><b>27,635</b></a></li><li><a class="" href="https://huarun.win/apps/flclash"><i>03</i><img src="/annual/2026/assets/app-icons/flclash-20261219-v1.webp" loading="lazy" decoding="async" alt=""><span>FlClash</span><b>21,343</b></a></li><li><a class="" href="https://huarun.win/apps/v2rayng"><i>04</i><img src="/annual/2026/assets/app-icons/v2rayng-20260916-v1.webp" loading="lazy" decoding="async" alt=""><span>v2rayNG</span><b>17,645</b></a></li><li><a class="" href="https://huarun.win/apps/clash-meta-for-android"><i>05</i><img src="/annual/2026/assets/app-icons/clash-meta-for-android.webp" loading="lazy" decoding="async" alt=""><span>Clash Meta for Android</span><b>10,667</b></a></li><li><a class="" href="https://huarun.win/apps/v2rayn"><i>06</i><img src="/annual/2026/assets/app-icons/v2rayn-20261011-v1.webp" loading="lazy" decoding="async" alt=""><span>v2rayN</span><b>10,626</b></a></li><li><a class="" href="https://huarun.win/apps/sing-box"><i>07</i><img src="/annual/2026/assets/app-icons/sing-box-20261219-v1.webp" loading="lazy" decoding="async" alt=""><span>sing-box</span><b>7,594</b></a></li><li><a class="" href="https://huarun.win/apps/clash-by-hako"><i>08</i><img src="/annual/2026/assets/app-icons/clash-by-hako-20261108-v1.webp" loading="lazy" decoding="async" alt=""><span>Clash by Hako</span><b>6,960</b></a></li><li><a class="" href="https://huarun.win/apps/bettbox"><i>09</i><img src="/annual/2026/assets/app-icons/bettbox-20260916-v1.webp" loading="lazy" decoding="async" alt=""><span>Bettbox</span><b>5,613</b></a></li><li><a class="" href="https://huarun.win/apps/hiddify"><i>10</i><img src="/annual/2026/assets/app-icons/hiddify-20260916-v1.webp" loading="lazy" decoding="async" alt=""><span>Hiddify</span><b>3,997</b></a></li></ol></div></div></div><div class="notes"><details><summary>站内热度怎么算？</summary><p>12 月 19 日读取本站公开目录。近 90 天的详情浏览计 1 分，卡片直达计 2 分，官网和仓库点击计 3 分，商店和下载点击计 5 分。限制单日异常峰值，权重每 14 天减半。排除已归档、已下架和无正分条目，按原值降序，显示四舍五入的分数。跨平台应用共用一个分数。</p></details></div></div>
-      <div class="foot"><a href="#choice">↑　上一页</a><a href="#ios">下一页　↓</a></div>
+      <div class="body"><div class="split"><div><div class="heading"><h2>年度关注榜</h2><p>全平台客户端 TOP 10</p></div><div class="winner"><a class="winnerIcon" href="https://huarun.win/apps/shadowrocket"><img src="/annual/2026/assets/app-icons/shadowrocket-20261011-v1.webp" loading="lazy" decoding="async" alt=""></a><span><em>No. 1</em><span class="copyable">Shadowrocket</span></span><a class="winnerScore" href="https://huarun.win/apps/shadowrocket"><b>31,558</b></a></div><p>近 90 天，小火箭的站内热度最高</p></div><div><ol class="rows"><li><a class="rankMeta" href="https://huarun.win/apps/shadowrocket"><i>01</i><img src="/annual/2026/assets/app-icons/shadowrocket-20261011-v1.webp" loading="lazy" decoding="async" alt=""></a><span class="copyable">Shadowrocket</span><a class="rankScore" href="https://huarun.win/apps/shadowrocket"><b>31,558</b></a></li><li><a class="rankMeta" href="https://huarun.win/apps/clash-verge-rev"><i>02</i><img src="/annual/2026/assets/app-icons/clash-verge-rev.webp" loading="lazy" decoding="async" alt=""></a><span class="copyable">Clash Verge Rev</span><a class="rankScore" href="https://huarun.win/apps/clash-verge-rev"><b>27,635</b></a></li><li><a class="rankMeta" href="https://huarun.win/apps/flclash"><i>03</i><img src="/annual/2026/assets/app-icons/flclash-20261219-v1.webp" loading="lazy" decoding="async" alt=""></a><span class="copyable">FlClash</span><a class="rankScore" href="https://huarun.win/apps/flclash"><b>21,343</b></a></li><li><a class="rankMeta" href="https://huarun.win/apps/v2rayng"><i>04</i><img src="/annual/2026/assets/app-icons/v2rayng-20260916-v1.webp" loading="lazy" decoding="async" alt=""></a><span class="copyable">v2rayNG</span><a class="rankScore" href="https://huarun.win/apps/v2rayng"><b>17,645</b></a></li><li><a class="rankMeta" href="https://huarun.win/apps/clash-meta-for-android"><i>05</i><img src="/annual/2026/assets/app-icons/clash-meta-for-android.webp" loading="lazy" decoding="async" alt=""></a><span class="copyable">Clash Meta for Android</span><a class="rankScore" href="https://huarun.win/apps/clash-meta-for-android"><b>10,667</b></a></li><li><a class="rankMeta" href="https://huarun.win/apps/v2rayn"><i>06</i><img src="/annual/2026/assets/app-icons/v2rayn-20261011-v1.webp" loading="lazy" decoding="async" alt=""></a><span class="copyable">v2rayN</span><a class="rankScore" href="https://huarun.win/apps/v2rayn"><b>10,626</b></a></li><li><a class="rankMeta" href="https://huarun.win/apps/sing-box"><i>07</i><img src="/annual/2026/assets/app-icons/sing-box-20261219-v1.webp" loading="lazy" decoding="async" alt=""></a><span class="copyable">sing-box</span><a class="rankScore" href="https://huarun.win/apps/sing-box"><b>7,594</b></a></li><li><a class="rankMeta" href="https://huarun.win/apps/clash-by-hako"><i>08</i><img src="/annual/2026/assets/app-icons/clash-by-hako-20261108-v1.webp" loading="lazy" decoding="async" alt=""></a><span class="copyable">Clash by Hako</span><a class="rankScore" href="https://huarun.win/apps/clash-by-hako"><b>6,960</b></a></li><li><a class="rankMeta" href="https://huarun.win/apps/bettbox"><i>09</i><img src="/annual/2026/assets/app-icons/bettbox-20260916-v1.webp" loading="lazy" decoding="async" alt=""></a><span class="copyable">Bettbox</span><a class="rankScore" href="https://huarun.win/apps/bettbox"><b>5,613</b></a></li><li><a class="rankMeta" href="https://huarun.win/apps/hiddify"><i>10</i><img src="/annual/2026/assets/app-icons/hiddify-20260916-v1.webp" loading="lazy" decoding="async" alt=""></a><span class="copyable">Hiddify</span><a class="rankScore" href="https://huarun.win/apps/hiddify"><b>3,997</b></a></li></ol></div></div></div><div class="notes"><details><summary>站内热度怎么算？</summary><p>12 月 19 日读取本站公开目录。近 90 天的详情浏览计 1 分，卡片直达计 2 分，官网和仓库点击计 3 分，商店和下载点击计 5 分。限制单日异常峰值，权重每 14 天减半。排除已归档、已下架和无正分条目，按原值降序，显示四舍五入的分数。跨平台应用共用一个分数。</p></details></div></div>
+      <div class="foot"><a class="next-page" href="#ios" aria-label="下一页">↓</a></div>
     </section>
 <section id="ios" class="page platform leaf" data-title="iOS 关注榜" data-line="小火箭稳居 iPhone 第一 · Shadowrocket 位列第一" aria-label="iOS 关注榜">
       <div class="inner"><div class="eyebrow">02　/　这一年的工具 <span>2026</span></div>
-      <div class="body"><div class="split"><div><div class="platformTitle"><h2>iOS</h2><span>关注榜<br>TOP 08</span></div><ol class="rows"><li><a class="" href="https://huarun.win/apps/shadowrocket"><i>01</i><img src="/annual/2026/assets/app-icons/shadowrocket-20261011-v1.webp" loading="lazy" decoding="async" alt=""><span>Shadowrocket</span><b>31,558</b></a></li><li><a class="" href="https://huarun.win/apps/sing-box"><i>02</i><img src="/annual/2026/assets/app-icons/sing-box-20261219-v1.webp" loading="lazy" decoding="async" alt=""><span>sing-box</span><b>7,594</b></a></li><li><a class="" href="https://huarun.win/apps/clash-by-hako"><i>03</i><img src="/annual/2026/assets/app-icons/clash-by-hako-20261108-v1.webp" loading="lazy" decoding="async" alt=""><span>Clash by Hako</span><b>6,960</b></a></li><li><a class="" href="https://huarun.win/apps/hiddify"><i>04</i><img src="/annual/2026/assets/app-icons/hiddify-20260916-v1.webp" loading="lazy" decoding="async" alt=""><span>Hiddify</span><b>3,997</b></a></li><li><a class="" href="https://huarun.win/apps/clash-mi"><i>05</i><img src="/annual/2026/assets/app-icons/clash-mi-20261011-v1.webp" loading="lazy" decoding="async" alt=""><span>Clash Mi</span><b>3,817</b></a></li><li><a class="" href="https://huarun.win/apps/karing"><i>06</i><img src="/annual/2026/assets/app-icons/karing-20261011-v1.webp" loading="lazy" decoding="async" alt=""><span>Karing</span><b>2,643</b></a></li><li><a class="" href="https://huarun.win/apps/happ-proxy"><i>07</i><img src="/annual/2026/assets/app-icons/happ-proxy-20261214-v1.webp" loading="lazy" decoding="async" alt=""><span>Happ Proxy</span><b>2,349</b></a></li><li><a class="" href="https://huarun.win/apps/stash"><i>08</i><img src="/annual/2026/assets/app-icons/stash-20261116-v1.webp" loading="lazy" decoding="async" alt=""><span>Stash</span><b>2,111</b></a></li></ol></div><div><div class="gallery ios"><a class="shot sing-box" href="https://huarun.win/apps/sing-box"><img src="/annual/2026/assets/app-screenshots/sing-box/1.14.12/screenshot-v1-iphone-01.webp" loading="lazy" decoding="async" alt="sing-box 官方界面"></a><a class="shot shadowrocket" href="https://huarun.win/apps/shadowrocket"><img src="/annual/2026/assets/app-screenshots/shadowrocket/2.2.93/screenshot-v1-iphone-01.webp" loading="lazy" decoding="async" alt="Shadowrocket 官方界面"></a><a class="shot clash-by-hako" href="https://huarun.win/apps/clash-by-hako"><img src="/annual/2026/assets/app-screenshots/clash-by-hako/1.0.21/screenshot-v1-iphone-01.webp" loading="lazy" decoding="async" alt="Clash by Hako 官方界面"></a></div><p class="caption">sing-box　 /　 Shadowrocket　 /　 Clash by Hako</p><h3>小火箭稳居 iPhone 第一</h3><p>前三名全都能装进 iPhone。扫一眼各自的首页，你一眼认得出天天点开的那款吗？</p></div></div></div><div class="notes"><details><summary>站内热度怎么算？</summary><p>12 月 19 日读取本站公开目录。近 90 天的详情浏览计 1 分，卡片直达计 2 分，官网和仓库点击计 3 分，商店和下载点击计 5 分。限制单日异常峰值，权重每 14 天减半。排除已归档、已下架和无正分条目，按原值降序，显示四舍五入的分数。跨平台应用共用一个分数。</p></details></div></div>
-      <div class="foot"><a href="#top">↑　上一页</a><a href="#android">下一页　↓</a></div>
+      <div class="body"><div class="split"><div><div class="platformTitle"><h2>iOS</h2><span>关注榜 <span>TOP 10</span></span></div><div class="winner"><a class="winnerIcon" href="https://huarun.win/apps/shadowrocket"><img src="/annual/2026/assets/app-icons/shadowrocket-20261011-v1.webp" loading="lazy" decoding="async" alt=""></a><span><em>No. 1</em><span class="copyable">Shadowrocket</span></span><a class="winnerScore" href="https://huarun.win/apps/shadowrocket"><b>31,558</b></a></div><ol class="rows"><li><a class="rankMeta" href="https://huarun.win/apps/shadowrocket"><i>01</i><img src="/annual/2026/assets/app-icons/shadowrocket-20261011-v1.webp" loading="lazy" decoding="async" alt=""></a><span class="copyable">Shadowrocket</span><a class="rankScore" href="https://huarun.win/apps/shadowrocket"><b>31,558</b></a></li><li><a class="rankMeta" href="https://huarun.win/apps/sing-box"><i>02</i><img src="/annual/2026/assets/app-icons/sing-box-20261219-v1.webp" loading="lazy" decoding="async" alt=""></a><span class="copyable">sing-box</span><a class="rankScore" href="https://huarun.win/apps/sing-box"><b>7,594</b></a></li><li><a class="rankMeta" href="https://huarun.win/apps/clash-by-hako"><i>03</i><img src="/annual/2026/assets/app-icons/clash-by-hako-20261108-v1.webp" loading="lazy" decoding="async" alt=""></a><span class="copyable">Clash by Hako</span><a class="rankScore" href="https://huarun.win/apps/clash-by-hako"><b>6,960</b></a></li><li><a class="rankMeta" href="https://huarun.win/apps/hiddify"><i>04</i><img src="/annual/2026/assets/app-icons/hiddify-20260916-v1.webp" loading="lazy" decoding="async" alt=""></a><span class="copyable">Hiddify</span><a class="rankScore" href="https://huarun.win/apps/hiddify"><b>3,997</b></a></li><li><a class="rankMeta" href="https://huarun.win/apps/clash-mi"><i>05</i><img src="/annual/2026/assets/app-icons/clash-mi-20261011-v1.webp" loading="lazy" decoding="async" alt=""></a><span class="copyable">Clash Mi</span><a class="rankScore" href="https://huarun.win/apps/clash-mi"><b>3,817</b></a></li><li><a class="rankMeta" href="https://huarun.win/apps/karing"><i>06</i><img src="/annual/2026/assets/app-icons/karing-20261011-v1.webp" loading="lazy" decoding="async" alt=""></a><span class="copyable">Karing</span><a class="rankScore" href="https://huarun.win/apps/karing"><b>2,643</b></a></li><li><a class="rankMeta" href="https://huarun.win/apps/happ-proxy"><i>07</i><img src="/annual/2026/assets/app-icons/happ-proxy-20261214-v1.webp" loading="lazy" decoding="async" alt=""></a><span class="copyable">Happ Proxy</span><a class="rankScore" href="https://huarun.win/apps/happ-proxy"><b>2,349</b></a></li><li><a class="rankMeta" href="https://huarun.win/apps/stash"><i>08</i><img src="/annual/2026/assets/app-icons/stash-20261116-v1.webp" loading="lazy" decoding="async" alt=""></a><span class="copyable">Stash</span><a class="rankScore" href="https://huarun.win/apps/stash"><b>2,111</b></a></li><li><a class="rankMeta" href="https://huarun.win/apps/surge"><i>09</i><img src="/annual/2026/assets/app-icons/surge-20261119-v1.webp" loading="lazy" decoding="async" alt=""></a><span class="copyable">Surge</span><a class="rankScore" href="https://huarun.win/apps/surge"><b>1,998</b></a></li><li><a class="rankMeta" href="https://huarun.win/apps/v2box"><i>10</i><img src="/annual/2026/assets/app-icons/v2box-20261011-v1.webp" loading="lazy" decoding="async" alt=""></a><span class="copyable">V2Box</span><a class="rankScore" href="https://huarun.win/apps/v2box"><b>1,909</b></a></li></ol></div><div><div class="gallery ios"><a class="shot sing-box" href="https://huarun.win/apps/sing-box"><img src="/annual/2026/assets/app-screenshots/sing-box/1.14.12/screenshot-v1-iphone-01.webp" loading="lazy" decoding="async" alt="sing-box 官方界面"></a><a class="shot shadowrocket" href="https://huarun.win/apps/shadowrocket"><img src="/annual/2026/assets/app-screenshots/shadowrocket/2.2.93/screenshot-v1-iphone-01.webp" loading="lazy" decoding="async" alt="Shadowrocket 官方界面"></a><a class="shot clash-by-hako" href="https://huarun.win/apps/clash-by-hako"><img src="/annual/2026/assets/app-screenshots/clash-by-hako/1.0.21/screenshot-v1-iphone-01.webp" loading="lazy" decoding="async" alt="Clash by Hako 官方界面"></a></div><p class="caption">sing-box　 /　 Shadowrocket　 /　 Clash by Hako</p><h3>小火箭稳居 iPhone 第一</h3><p>前三名全都能装进 iPhone。扫一眼各自的首页，你一眼认得出天天点开的那款吗？</p></div></div></div><div class="notes"><details><summary>站内热度怎么算？</summary><p>12 月 19 日读取本站公开目录。近 90 天的详情浏览计 1 分，卡片直达计 2 分，官网和仓库点击计 3 分，商店和下载点击计 5 分。限制单日异常峰值，权重每 14 天减半。排除已归档、已下架和无正分条目，按原值降序，显示四舍五入的分数。跨平台应用共用一个分数。</p></details></div></div>
+      <div class="foot"><a class="next-page" href="#android" aria-label="下一页">↓</a></div>
     </section>
 <section id="android" class="page platform lilac" data-title="Android 关注榜" data-line="跨端通吃，还是死守安卓 · FlClash 位列第一" aria-label="Android 关注榜">
       <div class="inner"><div class="eyebrow">02　/　这一年的工具 <span>2026</span></div>
-      <div class="body"><div class="split"><div><div class="platformTitle"><h2>Android</h2><span>关注榜<br>TOP 08</span></div><ol class="rows"><li><a class="" href="https://huarun.win/apps/flclash"><i>01</i><img src="/annual/2026/assets/app-icons/flclash-20261219-v1.webp" loading="lazy" decoding="async" alt=""><span>FlClash</span><b>21,343</b></a></li><li><a class="" href="https://huarun.win/apps/v2rayng"><i>02</i><img src="/annual/2026/assets/app-icons/v2rayng-20260916-v1.webp" loading="lazy" decoding="async" alt=""><span>v2rayNG</span><b>17,645</b></a></li><li><a class="" href="https://huarun.win/apps/clash-meta-for-android"><i>03</i><img src="/annual/2026/assets/app-icons/clash-meta-for-android.webp" loading="lazy" decoding="async" alt=""><span>Clash Meta for Android</span><b>10,667</b></a></li><li><a class="" href="https://huarun.win/apps/sing-box"><i>04</i><img src="/annual/2026/assets/app-icons/sing-box-20261219-v1.webp" loading="lazy" decoding="async" alt=""><span>sing-box</span><b>7,594</b></a></li><li><a class="" href="https://huarun.win/apps/bettbox"><i>05</i><img src="/annual/2026/assets/app-icons/bettbox-20260916-v1.webp" loading="lazy" decoding="async" alt=""><span>Bettbox</span><b>5,613</b></a></li><li><a class="" href="https://huarun.win/apps/hiddify"><i>06</i><img src="/annual/2026/assets/app-icons/hiddify-20260916-v1.webp" loading="lazy" decoding="async" alt=""><span>Hiddify</span><b>3,997</b></a></li><li><a class="" href="https://huarun.win/apps/clash-mi"><i>07</i><img src="/annual/2026/assets/app-icons/clash-mi-20261011-v1.webp" loading="lazy" decoding="async" alt=""><span>Clash Mi</span><b>3,817</b></a></li><li><a class="" href="https://huarun.win/apps/karing"><i>08</i><img src="/annual/2026/assets/app-icons/karing-20261011-v1.webp" loading="lazy" decoding="async" alt=""><span>Karing</span><b>2,643</b></a></li></ol></div><div><div class="gallery android"><a class="shot flclash" href="https://huarun.win/apps/flclash"><img src="/annual/2026/assets/app-screenshots/flclash/official-preview/unknown-a72832ce91159637335babd361303f77dd37b0b3cf1f6625b9f468b028e0a84c.webp" loading="lazy" decoding="async" alt="FlClash 官方界面"></a></div><p class="caption">FlClash · 官方多端预览</p><h3>跨端通吃，还是死守安卓</h3><p>榜首两位走的是两条路：FlClash 桌面手机一把抓，v2rayNG 则一门心思<span class="nw">守着 Android。</span></p></div></div></div><div class="notes"><details><summary>站内热度怎么算？</summary><p>12 月 19 日读取本站公开目录。近 90 天的详情浏览计 1 分，卡片直达计 2 分，官网和仓库点击计 3 分，商店和下载点击计 5 分。限制单日异常峰值，权重每 14 天减半。排除已归档、已下架和无正分条目，按原值降序，显示四舍五入的分数。跨平台应用共用一个分数。</p></details></div></div>
-      <div class="foot"><a href="#ios">↑　上一页</a><a href="#windows">下一页　↓</a></div>
+      <div class="body"><div class="split"><div><div class="platformTitle"><h2>Android</h2><span>关注榜 <span>TOP 10</span></span></div><div class="winner"><a class="winnerIcon" href="https://huarun.win/apps/flclash"><img src="/annual/2026/assets/app-icons/flclash-20261219-v1.webp" loading="lazy" decoding="async" alt=""></a><span><em>No. 1</em><span class="copyable">FlClash</span></span><a class="winnerScore" href="https://huarun.win/apps/flclash"><b>21,343</b></a></div><ol class="rows"><li><a class="rankMeta" href="https://huarun.win/apps/flclash"><i>01</i><img src="/annual/2026/assets/app-icons/flclash-20261219-v1.webp" loading="lazy" decoding="async" alt=""></a><span class="copyable">FlClash</span><a class="rankScore" href="https://huarun.win/apps/flclash"><b>21,343</b></a></li><li><a class="rankMeta" href="https://huarun.win/apps/v2rayng"><i>02</i><img src="/annual/2026/assets/app-icons/v2rayng-20260916-v1.webp" loading="lazy" decoding="async" alt=""></a><span class="copyable">v2rayNG</span><a class="rankScore" href="https://huarun.win/apps/v2rayng"><b>17,645</b></a></li><li><a class="rankMeta" href="https://huarun.win/apps/clash-meta-for-android"><i>03</i><img src="/annual/2026/assets/app-icons/clash-meta-for-android.webp" loading="lazy" decoding="async" alt=""></a><span class="copyable">Clash Meta for Android</span><a class="rankScore" href="https://huarun.win/apps/clash-meta-for-android"><b>10,667</b></a></li><li><a class="rankMeta" href="https://huarun.win/apps/sing-box"><i>04</i><img src="/annual/2026/assets/app-icons/sing-box-20261219-v1.webp" loading="lazy" decoding="async" alt=""></a><span class="copyable">sing-box</span><a class="rankScore" href="https://huarun.win/apps/sing-box"><b>7,594</b></a></li><li><a class="rankMeta" href="https://huarun.win/apps/bettbox"><i>05</i><img src="/annual/2026/assets/app-icons/bettbox-20260916-v1.webp" loading="lazy" decoding="async" alt=""></a><span class="copyable">Bettbox</span><a class="rankScore" href="https://huarun.win/apps/bettbox"><b>5,613</b></a></li><li><a class="rankMeta" href="https://huarun.win/apps/hiddify"><i>06</i><img src="/annual/2026/assets/app-icons/hiddify-20260916-v1.webp" loading="lazy" decoding="async" alt=""></a><span class="copyable">Hiddify</span><a class="rankScore" href="https://huarun.win/apps/hiddify"><b>3,997</b></a></li><li><a class="rankMeta" href="https://huarun.win/apps/clash-mi"><i>07</i><img src="/annual/2026/assets/app-icons/clash-mi-20261011-v1.webp" loading="lazy" decoding="async" alt=""></a><span class="copyable">Clash Mi</span><a class="rankScore" href="https://huarun.win/apps/clash-mi"><b>3,817</b></a></li><li><a class="rankMeta" href="https://huarun.win/apps/karing"><i>08</i><img src="/annual/2026/assets/app-icons/karing-20261011-v1.webp" loading="lazy" decoding="async" alt=""></a><span class="copyable">Karing</span><a class="rankScore" href="https://huarun.win/apps/karing"><b>2,643</b></a></li><li><a class="rankMeta" href="https://huarun.win/apps/happ-proxy"><i>09</i><img src="/annual/2026/assets/app-icons/happ-proxy-20261214-v1.webp" loading="lazy" decoding="async" alt=""></a><span class="copyable">Happ Proxy</span><a class="rankScore" href="https://huarun.win/apps/happ-proxy"><b>2,349</b></a></li><li><a class="rankMeta" href="https://huarun.win/apps/shadowsocks-android"><i>10</i><img src="/annual/2026/assets/app-icons/shadowsocks-android.webp" loading="lazy" decoding="async" alt=""></a><span class="copyable">Shadowsocks Android</span><a class="rankScore" href="https://huarun.win/apps/shadowsocks-android"><b>1,991</b></a></li></ol></div><div><div class="gallery android"><a class="shot flclash" href="https://huarun.win/apps/flclash"><img src="/annual/2026/assets/app-screenshots/flclash/official-preview/unknown-a72832ce91159637335babd361303f77dd37b0b3cf1f6625b9f468b028e0a84c.webp" loading="lazy" decoding="async" alt="FlClash 官方界面"></a></div><p class="caption">FlClash · 官方多端预览</p><h3>跨端通吃，还是死守安卓</h3><p>榜首两位走的是两条路：FlClash 桌面手机一把抓，v2rayNG 则一门心思<span class="nw">守着 Android。</span></p></div></div></div><div class="notes"><details><summary>站内热度怎么算？</summary><p>12 月 19 日读取本站公开目录。近 90 天的详情浏览计 1 分，卡片直达计 2 分，官网和仓库点击计 3 分，商店和下载点击计 5 分。限制单日异常峰值，权重每 14 天减半。排除已归档、已下架和无正分条目，按原值降序，显示四舍五入的分数。跨平台应用共用一个分数。</p></details></div></div>
+      <div class="foot"><a class="next-page" href="#windows" aria-label="下一页">↓</a></div>
     </section>
 <section id="windows" class="page platform blue" data-title="Windows 关注榜" data-line="桌面端前三仍是老面孔 · Clash Verge Rev 位列第一" aria-label="Windows 关注榜">
       <div class="inner"><div class="eyebrow">02　/　这一年的工具 <span>2026</span></div>
-      <div class="body"><div class="split"><div><div class="platformTitle"><h2>Windows</h2><span>关注榜<br>TOP 08</span></div><ol class="rows"><li><a class="" href="https://huarun.win/apps/clash-verge-rev"><i>01</i><img src="/annual/2026/assets/app-icons/clash-verge-rev.webp" loading="lazy" decoding="async" alt=""><span>Clash Verge Rev</span><b>27,635</b></a></li><li><a class="" href="https://huarun.win/apps/flclash"><i>02</i><img src="/annual/2026/assets/app-icons/flclash-20261219-v1.webp" loading="lazy" decoding="async" alt=""><span>FlClash</span><b>21,343</b></a></li><li><a class="" href="https://huarun.win/apps/v2rayn"><i>03</i><img src="/annual/2026/assets/app-icons/v2rayn-20261011-v1.webp" loading="lazy" decoding="async" alt=""><span>v2rayN</span><b>10,626</b></a></li><li><a class="" href="https://huarun.win/apps/sing-box"><i>04</i><img src="/annual/2026/assets/app-icons/sing-box-20261219-v1.webp" loading="lazy" decoding="async" alt=""><span>sing-box</span><b>7,594</b></a></li><li><a class="" href="https://huarun.win/apps/bettbox"><i>05</i><img src="/annual/2026/assets/app-icons/bettbox-20260916-v1.webp" loading="lazy" decoding="async" alt=""><span>Bettbox</span><b>5,613</b></a></li><li><a class="" href="https://huarun.win/apps/hiddify"><i>06</i><img src="/annual/2026/assets/app-icons/hiddify-20260916-v1.webp" loading="lazy" decoding="async" alt=""><span>Hiddify</span><b>3,997</b></a></li><li><a class="" href="https://huarun.win/apps/clash-mi"><i>07</i><img src="/annual/2026/assets/app-icons/clash-mi-20261011-v1.webp" loading="lazy" decoding="async" alt=""><span>Clash Mi</span><b>3,817</b></a></li><li><a class="" href="https://huarun.win/apps/karing"><i>08</i><img src="/annual/2026/assets/app-icons/karing-20261011-v1.webp" loading="lazy" decoding="async" alt=""><span>Karing</span><b>2,643</b></a></li></ol></div><div><div class="gallery windows"><a class="shot v2rayn" href="https://huarun.win/apps/v2rayn"><img src="/annual/2026/assets/app-screenshots/v2rayn/7.25.2/windows-aa224301d126d7f6c3841d519568ef0ba1379bd90214bf145536986bfd10776a.webp" loading="lazy" decoding="async" alt="v2rayN 官方界面"></a></div><p class="caption">v2rayN · Windows</p><h3>桌面端前三仍是老面孔</h3><p>三位熟面孔底下的脾气各不相同——Mihomo、Concord 和多内核各占一席。</p></div></div></div><div class="notes"><details><summary>站内热度怎么算？</summary><p>12 月 19 日读取本站公开目录。近 90 天的详情浏览计 1 分，卡片直达计 2 分，官网和仓库点击计 3 分，商店和下载点击计 5 分。限制单日异常峰值，权重每 14 天减半。排除已归档、已下架和无正分条目，按原值降序，显示四舍五入的分数。跨平台应用共用一个分数。</p></details></div></div>
-      <div class="foot"><a href="#android">↑　上一页</a><a href="#macos">下一页　↓</a></div>
+      <div class="body"><div class="split"><div><div class="platformTitle"><h2>Windows</h2><span>关注榜 <span>TOP 10</span></span></div><div class="winner"><a class="winnerIcon" href="https://huarun.win/apps/clash-verge-rev"><img src="/annual/2026/assets/app-icons/clash-verge-rev.webp" loading="lazy" decoding="async" alt=""></a><span><em>No. 1</em><span class="copyable">Clash Verge Rev</span></span><a class="winnerScore" href="https://huarun.win/apps/clash-verge-rev"><b>27,635</b></a></div><ol class="rows"><li><a class="rankMeta" href="https://huarun.win/apps/clash-verge-rev"><i>01</i><img src="/annual/2026/assets/app-icons/clash-verge-rev.webp" loading="lazy" decoding="async" alt=""></a><span class="copyable">Clash Verge Rev</span><a class="rankScore" href="https://huarun.win/apps/clash-verge-rev"><b>27,635</b></a></li><li><a class="rankMeta" href="https://huarun.win/apps/flclash"><i>02</i><img src="/annual/2026/assets/app-icons/flclash-20261219-v1.webp" loading="lazy" decoding="async" alt=""></a><span class="copyable">FlClash</span><a class="rankScore" href="https://huarun.win/apps/flclash"><b>21,343</b></a></li><li><a class="rankMeta" href="https://huarun.win/apps/v2rayn"><i>03</i><img src="/annual/2026/assets/app-icons/v2rayn-20261011-v1.webp" loading="lazy" decoding="async" alt=""></a><span class="copyable">v2rayN</span><a class="rankScore" href="https://huarun.win/apps/v2rayn"><b>10,626</b></a></li><li><a class="rankMeta" href="https://huarun.win/apps/sing-box"><i>04</i><img src="/annual/2026/assets/app-icons/sing-box-20261219-v1.webp" loading="lazy" decoding="async" alt=""></a><span class="copyable">sing-box</span><a class="rankScore" href="https://huarun.win/apps/sing-box"><b>7,594</b></a></li><li><a class="rankMeta" href="https://huarun.win/apps/bettbox"><i>05</i><img src="/annual/2026/assets/app-icons/bettbox-20260916-v1.webp" loading="lazy" decoding="async" alt=""></a><span class="copyable">Bettbox</span><a class="rankScore" href="https://huarun.win/apps/bettbox"><b>5,613</b></a></li><li><a class="rankMeta" href="https://huarun.win/apps/hiddify"><i>06</i><img src="/annual/2026/assets/app-icons/hiddify-20260916-v1.webp" loading="lazy" decoding="async" alt=""></a><span class="copyable">Hiddify</span><a class="rankScore" href="https://huarun.win/apps/hiddify"><b>3,997</b></a></li><li><a class="rankMeta" href="https://huarun.win/apps/clash-mi"><i>07</i><img src="/annual/2026/assets/app-icons/clash-mi-20261011-v1.webp" loading="lazy" decoding="async" alt=""></a><span class="copyable">Clash Mi</span><a class="rankScore" href="https://huarun.win/apps/clash-mi"><b>3,817</b></a></li><li><a class="rankMeta" href="https://huarun.win/apps/karing"><i>08</i><img src="/annual/2026/assets/app-icons/karing-20261011-v1.webp" loading="lazy" decoding="async" alt=""></a><span class="copyable">Karing</span><a class="rankScore" href="https://huarun.win/apps/karing"><b>2,643</b></a></li><li><a class="rankMeta" href="https://huarun.win/apps/happ-proxy"><i>09</i><img src="/annual/2026/assets/app-icons/happ-proxy-20261214-v1.webp" loading="lazy" decoding="async" alt=""></a><span class="copyable">Happ Proxy</span><a class="rankScore" href="https://huarun.win/apps/happ-proxy"><b>2,349</b></a></li><li><a class="rankMeta" href="https://huarun.win/apps/clash-plus"><i>10</i><img src="/annual/2026/assets/app-icons/clash-plus-20261011-v1.webp" loading="lazy" decoding="async" alt=""></a><span class="copyable">Clash Plus</span><a class="rankScore" href="https://huarun.win/apps/clash-plus"><b>1,506</b></a></li></ol></div><div><div class="gallery windows"><a class="shot clash-verge-rev" href="https://huarun.win/apps/clash-verge-rev"><img src="/annual/2026/assets/app-screenshots/clash-verge-rev/official-preview/macos-ec2bcc0ec3f9eb4ed041127cb58a3536201f608814fd8668b73d47da89d4b942.webp" loading="lazy" decoding="async" alt="Clash Verge Rev 官方界面"></a></div><p class="caption">Clash Verge Rev · 官方桌面预览</p><h3>桌面端前三仍是老面孔</h3><p>三位熟面孔底下的脾气各不相同——Mihomo、Concord 和多内核各占一席。</p></div></div></div><div class="notes"><details><summary>站内热度怎么算？</summary><p>12 月 19 日读取本站公开目录。近 90 天的详情浏览计 1 分，卡片直达计 2 分，官网和仓库点击计 3 分，商店和下载点击计 5 分。限制单日异常峰值，权重每 14 天减半。排除已归档、已下架和无正分条目，按原值降序，显示四舍五入的分数。跨平台应用共用一个分数。</p></details></div></div>
+      <div class="foot"><a class="next-page" href="#github" aria-label="下一页">↓</a></div>
     </section>
-<section id="macos" class="page platform rose" data-title="macOS 关注榜" data-line="小火箭从手机赢到 Mac · Shadowrocket 位列第一" aria-label="macOS 关注榜">
+<section id="github" class="page space" data-title="开源项目榜" data-line="158 款开源客户端中，154 款有完整的 GitHub Star 数据" aria-label="开源项目榜">
       <div class="inner"><div class="eyebrow">02　/　这一年的工具 <span>2026</span></div>
-      <div class="body"><div class="split"><div><div class="platformTitle"><h2>macOS</h2><span>关注榜<br>TOP 08</span></div><ol class="rows"><li><a class="" href="https://huarun.win/apps/shadowrocket"><i>01</i><img src="/annual/2026/assets/app-icons/shadowrocket-20261011-v1.webp" loading="lazy" decoding="async" alt=""><span>Shadowrocket</span><b>31,558</b></a></li><li><a class="" href="https://huarun.win/apps/clash-verge-rev"><i>02</i><img src="/annual/2026/assets/app-icons/clash-verge-rev.webp" loading="lazy" decoding="async" alt=""><span>Clash Verge Rev</span><b>27,635</b></a></li><li><a class="" href="https://huarun.win/apps/flclash"><i>03</i><img src="/annual/2026/assets/app-icons/flclash-20261219-v1.webp" loading="lazy" decoding="async" alt=""><span>FlClash</span><b>21,343</b></a></li><li><a class="" href="https://huarun.win/apps/v2rayn"><i>04</i><img src="/annual/2026/assets/app-icons/v2rayn-20261011-v1.webp" loading="lazy" decoding="async" alt=""><span>v2rayN</span><b>10,626</b></a></li><li><a class="" href="https://huarun.win/apps/sing-box"><i>05</i><img src="/annual/2026/assets/app-icons/sing-box-20261219-v1.webp" loading="lazy" decoding="async" alt=""><span>sing-box</span><b>7,594</b></a></li><li><a class="" href="https://huarun.win/apps/clash-by-hako"><i>06</i><img src="/annual/2026/assets/app-icons/clash-by-hako-20261108-v1.webp" loading="lazy" decoding="async" alt=""><span>Clash by Hako</span><b>6,960</b></a></li><li><a class="" href="https://huarun.win/apps/bettbox"><i>07</i><img src="/annual/2026/assets/app-icons/bettbox-20260916-v1.webp" loading="lazy" decoding="async" alt=""><span>Bettbox</span><b>5,613</b></a></li><li><a class="" href="https://huarun.win/apps/hiddify"><i>08</i><img src="/annual/2026/assets/app-icons/hiddify-20260916-v1.webp" loading="lazy" decoding="async" alt=""><span>Hiddify</span><b>3,997</b></a></li></ol></div><div><div class="gallery macos"><a class="shot clash-verge-rev" href="https://huarun.win/apps/clash-verge-rev"><img src="/annual/2026/assets/app-screenshots/clash-verge-rev/official-preview/macos-ec2bcc0ec3f9eb4ed041127cb58a3536201f608814fd8668b73d47da89d4b942.webp" loading="lazy" decoding="async" alt="Clash Verge Rev 官方界面"></a></div><p class="caption">Clash Verge Rev · macOS</p><h3>小火箭从手机赢到 Mac</h3><p>拿下手机端头名后又占了桌面榜首，不过想在电脑上用它，得先有一台 Apple 芯片的 Mac。</p></div></div></div><div class="notes"><details><summary>站内热度怎么算？</summary><p>12 月 19 日读取本站公开目录。近 90 天的详情浏览计 1 分，卡片直达计 2 分，官网和仓库点击计 3 分，商店和下载点击计 5 分。限制单日异常峰值，权重每 14 天减半。排除已归档、已下架和无正分条目，按原值降序，显示四舍五入的分数。跨平台应用共用一个分数。</p></details></div></div>
-      <div class="foot"><a href="#windows">↑　上一页</a><a href="#growth">下一页　↓</a></div>
+      <div class="body"><div class="split"><div><div class="platformTitle"><h2>开源项目榜</h2><span>TOP 10</span></div><div class="winner"><a class="winnerIcon" href="https://huarun.win/apps/clash-verge-rev"><img src="/annual/2026/assets/app-icons/clash-verge-rev.webp" loading="lazy" decoding="async" alt=""></a><span><em>No. 1</em><span class="copyable">Clash Verge Rev</span></span><a class="winnerScore" href="https://huarun.win/apps/clash-verge-rev"><b>165,717</b></a></div><div class="jumbo">★ 165,717</div><a class="chip" href="https://huarun.win/apps/clash-verge-rev"><img src="/annual/2026/assets/app-icons/clash-verge-rev.webp" loading="lazy" decoding="async" alt="">Clash Verge Rev</a></div><div><ol class="rows"><li><a class="rankMeta" href="https://huarun.win/apps/clash-verge-rev"><i>01</i><img src="/annual/2026/assets/app-icons/clash-verge-rev.webp" loading="lazy" decoding="async" alt=""></a><span class="copyable">Clash Verge Rev</span><a class="rankScore" href="https://huarun.win/apps/clash-verge-rev"><b>165,717</b></a></li><li><a class="rankMeta" href="https://huarun.win/apps/v2rayn"><i>02</i><img src="/annual/2026/assets/app-icons/v2rayn-20261011-v1.webp" loading="lazy" decoding="async" alt=""></a><span class="copyable">v2rayN</span><a class="rankScore" href="https://huarun.win/apps/v2rayn"><b>123,156</b></a></li><li><a class="rankMeta" href="https://huarun.win/apps/flclash"><i>03</i><img src="/annual/2026/assets/app-icons/flclash-20261219-v1.webp" loading="lazy" decoding="async" alt=""></a><span class="copyable">FlClash</span><a class="rankScore" href="https://huarun.win/apps/flclash"><b>71,160</b></a></li><li><a class="rankMeta" href="https://huarun.win/apps/v2rayng"><i>04</i><img src="/annual/2026/assets/app-icons/v2rayng-20260916-v1.webp" loading="lazy" decoding="async" alt=""></a><span class="copyable">v2rayNG</span><a class="rankScore" href="https://huarun.win/apps/v2rayng"><b>68,015</b></a></li><li><a class="rankMeta" href="https://huarun.win/apps/clash-meta-for-android"><i>05</i><img src="/annual/2026/assets/app-icons/clash-meta-for-android.webp" loading="lazy" decoding="async" alt=""></a><span class="copyable">Clash Meta for Android</span><a class="rankScore" href="https://huarun.win/apps/clash-meta-for-android"><b>51,726</b></a></li><li><a class="rankMeta" href="https://huarun.win/apps/sing-box"><i>06</i><img src="/annual/2026/assets/app-icons/sing-box-20261219-v1.webp" loading="lazy" decoding="async" alt=""></a><span class="copyable">sing-box</span><a class="rankScore" href="https://huarun.win/apps/sing-box"><b>41,048</b></a></li><li><a class="rankMeta" href="https://huarun.win/apps/shadowsocks-android"><i>07</i><img src="/annual/2026/assets/app-icons/shadowsocks-android.webp" loading="lazy" decoding="async" alt=""></a><span class="copyable">Shadowsocks Android</span><a class="rankScore" href="https://huarun.win/apps/shadowsocks-android"><b>36,895</b></a></li><li><a class="rankMeta" href="https://huarun.win/apps/hiddify"><i>08</i><img src="/annual/2026/assets/app-icons/hiddify-20260916-v1.webp" loading="lazy" decoding="async" alt=""></a><span class="copyable">Hiddify</span><a class="rankScore" href="https://huarun.win/apps/hiddify"><b>35,183</b></a></li><li><a class="rankMeta" href="https://huarun.win/apps/goodbyedpi"><i>09</i><img src="/annual/2026/assets/app-icons/goodbyedpi-20261113-v1.webp" loading="lazy" decoding="async" alt=""></a><span class="copyable">GoodbyeDPI</span><a class="rankScore" href="https://huarun.win/apps/goodbyedpi"><b>28,929</b></a></li><li><a class="rankMeta" href="https://huarun.win/apps/openclash"><i>10</i><img src="/annual/2026/assets/app-icons/openclash-20261011-v1.webp" loading="lazy" decoding="async" alt=""></a><span class="copyable">OpenClash</span><a class="rankScore" href="https://huarun.win/apps/openclash"><b>28,591</b></a></li></ol></div></div></div><div class="notes"><a class="source" href="https://huarun.win/?sort=stars">完整开源榜 ↗</a></div></div>
+      <div class="foot"><a class="next-page" href="#growth" aria-label="下一页">↓</a></div>
     </section>
-<section id="growth" class="page ocean" data-title="30 天涨星榜" data-line="FlClash 30 天新增 7,187 星，反超登顶。" aria-label="30 天涨星榜">
+<section id="growth" class="page ocean" data-title="30 天涨星榜" data-line="FlClash 30 天新增 7,187 星，反超登顶" aria-label="30 天涨星榜">
       <div class="inner"><div class="eyebrow">02　/　这一年的工具 <span>2026</span></div>
-      <div class="body"><div class="split"><div><div class="heading"><h2>30 天涨星榜</h2><p>FlClash 新增 7,187 星登顶，比 <span class="nw">Clash Verge Rev</span> 多 514 颗。</p></div><div class="legend" aria-hidden="true"><span><i style="background:var(--c0)"></i>FlClash</span><span><i style="background:var(--c1)"></i>Clash Verge Rev</span><span><i style="background:var(--c2)"></i>v2rayN</span></div><svg class="plot" viewBox="0 0 474 272" role="img" aria-label="近三十天前三名新增 Star 分段累计折线"><path d="M25 32H445M25 132H445M25 232H445" stroke="currentColor" opacity=".25"/><g stroke="var(--c0)" fill="var(--c0)"><polyline fill="none" stroke-width="3" points="25,232 235,139.86111111111111 347,93.66666666666666 445,32.361111111111114"/><circle cx="25" cy="232" r="4"/><circle cx="235" cy="139.86111111111111" r="4"/><circle cx="347" cy="93.66666666666666" r="4"/><circle cx="445" cy="32.361111111111114" r="4"/><title>FlClash · 0 / 3317 / 4980 / 7187</title></g><g stroke="var(--c1)" fill="var(--c1)"><polyline fill="none" stroke-width="3" points="25,232 235,140.91666666666669 347,95.58333333333334 445,46.638888888888886"/><circle cx="25" cy="232" r="4"/><circle cx="235" cy="140.91666666666669" r="4"/><circle cx="347" cy="95.58333333333334" r="4"/><circle cx="445" cy="46.638888888888886" r="4"/><title>Clash Verge Rev · 0 / 3279 / 4911 / 6673</title></g><g stroke="var(--c2)" fill="var(--c2)"><polyline fill="none" stroke-width="3" points="25,232 235,195.55555555555554 347,177.83333333333334 445,162.63888888888889"/><circle cx="25" cy="232" r="4"/><circle cx="235" cy="195.55555555555554" r="4"/><circle cx="347" cy="177.83333333333334" r="4"/><circle cx="445" cy="162.63888888888889" r="4"/><title>v2rayN · 0 / 1312 / 1950 / 2497</title></g><g fill="currentColor" text-anchor="middle" font-size="13"><text x="25" y="259">起点</text><text x="235" y="259">15 天</text><text x="347" y="259">23 天</text><text x="445" y="259">30 天</text></g></svg></div><div><h3>新增 Star · TOP 10</h3><ol class="rows"><li><a class="" href="https://huarun.win/apps/flclash"><i>01</i><img src="/annual/2026/assets/app-icons/flclash-20261219-v1.webp" loading="lazy" decoding="async" alt=""><span>FlClash</span><b>7,187</b></a></li><li><a class="" href="https://huarun.win/apps/clash-verge-rev"><i>02</i><img src="/annual/2026/assets/app-icons/clash-verge-rev.webp" loading="lazy" decoding="async" alt=""><span>Clash Verge Rev</span><b>6,673</b></a></li><li><a class="" href="https://huarun.win/apps/v2rayn"><i>03</i><img src="/annual/2026/assets/app-icons/v2rayn-20261011-v1.webp" loading="lazy" decoding="async" alt=""><span>v2rayN</span><b>2,497</b></a></li><li><a class="" href="https://huarun.win/apps/clash-meta-for-android"><i>04</i><img src="/annual/2026/assets/app-icons/clash-meta-for-android.webp" loading="lazy" decoding="async" alt=""><span>Clash Meta for Android</span><b>2,092</b></a></li><li><a class="" href="https://huarun.win/apps/v2rayng"><i>05</i><img src="/annual/2026/assets/app-icons/v2rayng-20260916-v1.webp" loading="lazy" decoding="async" alt=""><span>v2rayNG</span><b>2,031</b></a></li><li><a class="" href="https://huarun.win/apps/usque"><i>06</i><img src="/annual/2026/assets/app-icons/usque-20261215-v1.webp" loading="lazy" decoding="async" alt=""><span>Usque</span><b>1,605</b></a></li><li><a class="" href="https://huarun.win/apps/hiddify"><i>07</i><img src="/annual/2026/assets/app-icons/hiddify-20260916-v1.webp" loading="lazy" decoding="async" alt=""><span>Hiddify</span><b>1,135</b></a></li><li><a class="" href="https://huarun.win/apps/throne"><i>08</i><img src="/annual/2026/assets/app-icons/throne.webp" loading="lazy" decoding="async" alt=""><span>Throne</span><b>1,135</b></a></li><li><a class="" href="https://huarun.win/apps/sing-box"><i>09</i><img src="/annual/2026/assets/app-icons/sing-box-20261219-v1.webp" loading="lazy" decoding="async" alt=""><span>sing-box</span><b>1,068</b></a></li><li><a class="" href="https://huarun.win/apps/bettbox"><i>10</i><img src="/annual/2026/assets/app-icons/bettbox-20260916-v1.webp" loading="lazy" decoding="async" alt=""><span>Bettbox</span><b>1,010</b></a></li></ol></div></div></div></div>
-      <div class="foot"><a href="#macos">↑　上一页</a><a href="#github">下一页　↓</a></div>
+      <div class="body"><div class="split"><div><div class="platformTitle"><h2>30 天涨星榜</h2><span>TOP 10</span></div><div class="legend" aria-hidden="true"><span><i style="background:var(--c0)"></i>FlClash</span><span><i style="background:var(--c1)"></i>Clash Verge Rev</span><span><i style="background:var(--c2)"></i>v2rayN</span></div><svg class="plot" viewBox="0 0 474 272" role="img" aria-label="近三十天前三名新增 Star 分段累计折线"><path d="M25 32H445M25 132H445M25 232H445" stroke="currentColor" opacity=".25"/><g stroke="var(--c0)" fill="var(--c0)"><polyline fill="none" stroke-width="3" points="25,232 235,139.86111111111111 347,93.66666666666666 445,32.361111111111114"/><circle cx="25" cy="232" r="4"/><circle cx="235" cy="139.86111111111111" r="4"/><circle cx="347" cy="93.66666666666666" r="4"/><circle cx="445" cy="32.361111111111114" r="4"/><title>FlClash · 0 / 3317 / 4980 / 7187</title></g><g stroke="var(--c1)" fill="var(--c1)"><polyline fill="none" stroke-width="3" points="25,232 235,140.91666666666669 347,95.58333333333334 445,46.638888888888886"/><circle cx="25" cy="232" r="4"/><circle cx="235" cy="140.91666666666669" r="4"/><circle cx="347" cy="95.58333333333334" r="4"/><circle cx="445" cy="46.638888888888886" r="4"/><title>Clash Verge Rev · 0 / 3279 / 4911 / 6673</title></g><g stroke="var(--c2)" fill="var(--c2)"><polyline fill="none" stroke-width="3" points="25,232 235,195.55555555555554 347,177.83333333333334 445,162.63888888888889"/><circle cx="25" cy="232" r="4"/><circle cx="235" cy="195.55555555555554" r="4"/><circle cx="347" cy="177.83333333333334" r="4"/><circle cx="445" cy="162.63888888888889" r="4"/><title>v2rayN · 0 / 1312 / 1950 / 2497</title></g><g fill="currentColor" text-anchor="middle" font-size="13"><text x="25" y="259">起点</text><text x="235" y="259">15 天</text><text x="347" y="259">23 天</text><text x="445" y="259">30 天</text></g></svg></div><div><div class="winner"><a class="winnerIcon" href="https://huarun.win/apps/flclash"><img src="/annual/2026/assets/app-icons/flclash-20261219-v1.webp" loading="lazy" decoding="async" alt=""></a><span><em>No. 1</em><span class="copyable">FlClash</span></span><a class="winnerScore" href="https://huarun.win/apps/flclash"><b>7,187</b></a></div><ol class="rows"><li><a class="rankMeta" href="https://huarun.win/apps/flclash"><i>01</i><img src="/annual/2026/assets/app-icons/flclash-20261219-v1.webp" loading="lazy" decoding="async" alt=""></a><span class="copyable">FlClash</span><a class="rankScore" href="https://huarun.win/apps/flclash"><b>7,187</b></a></li><li><a class="rankMeta" href="https://huarun.win/apps/clash-verge-rev"><i>02</i><img src="/annual/2026/assets/app-icons/clash-verge-rev.webp" loading="lazy" decoding="async" alt=""></a><span class="copyable">Clash Verge Rev</span><a class="rankScore" href="https://huarun.win/apps/clash-verge-rev"><b>6,673</b></a></li><li><a class="rankMeta" href="https://huarun.win/apps/v2rayn"><i>03</i><img src="/annual/2026/assets/app-icons/v2rayn-20261011-v1.webp" loading="lazy" decoding="async" alt=""></a><span class="copyable">v2rayN</span><a class="rankScore" href="https://huarun.win/apps/v2rayn"><b>2,497</b></a></li><li><a class="rankMeta" href="https://huarun.win/apps/clash-meta-for-android"><i>04</i><img src="/annual/2026/assets/app-icons/clash-meta-for-android.webp" loading="lazy" decoding="async" alt=""></a><span class="copyable">Clash Meta for Android</span><a class="rankScore" href="https://huarun.win/apps/clash-meta-for-android"><b>2,092</b></a></li><li><a class="rankMeta" href="https://huarun.win/apps/v2rayng"><i>05</i><img src="/annual/2026/assets/app-icons/v2rayng-20260916-v1.webp" loading="lazy" decoding="async" alt=""></a><span class="copyable">v2rayNG</span><a class="rankScore" href="https://huarun.win/apps/v2rayng"><b>2,031</b></a></li><li><a class="rankMeta" href="https://huarun.win/apps/usque"><i>06</i><img src="/annual/2026/assets/app-icons/usque-20261215-v1.webp" loading="lazy" decoding="async" alt=""></a><span class="copyable">Usque</span><a class="rankScore" href="https://huarun.win/apps/usque"><b>1,605</b></a></li><li><a class="rankMeta" href="https://huarun.win/apps/hiddify"><i>07</i><img src="/annual/2026/assets/app-icons/hiddify-20260916-v1.webp" loading="lazy" decoding="async" alt=""></a><span class="copyable">Hiddify</span><a class="rankScore" href="https://huarun.win/apps/hiddify"><b>1,135</b></a></li><li><a class="rankMeta" href="https://huarun.win/apps/throne"><i>08</i><img src="/annual/2026/assets/app-icons/throne.webp" loading="lazy" decoding="async" alt=""></a><span class="copyable">Throne</span><a class="rankScore" href="https://huarun.win/apps/throne"><b>1,135</b></a></li><li><a class="rankMeta" href="https://huarun.win/apps/sing-box"><i>09</i><img src="/annual/2026/assets/app-icons/sing-box-20261219-v1.webp" loading="lazy" decoding="async" alt=""></a><span class="copyable">sing-box</span><a class="rankScore" href="https://huarun.win/apps/sing-box"><b>1,068</b></a></li><li><a class="rankMeta" href="https://huarun.win/apps/bettbox"><i>10</i><img src="/annual/2026/assets/app-icons/bettbox-20260916-v1.webp" loading="lazy" decoding="async" alt=""></a><span class="copyable">Bettbox</span><a class="rankScore" href="https://huarun.win/apps/bettbox"><b>1,010</b></a></li></ol></div></div></div></div>
+      <div class="foot"><a class="next-page" href="#reality" aria-label="下一页">↓</a></div>
     </section>
-<section id="github" class="page space" data-title="开源项目榜" data-line="158 款开源客户端中，154 款有完整的 GitHub Star 数据。" aria-label="开源项目榜">
-      <div class="inner"><div class="eyebrow">02　/　这一年的工具 <span>2026</span></div>
-      <div class="body"><div class="split"><div><div class="heading"><h2>开源项目榜</h2><p>累计 Star · 客户端直属仓库 TOP 10</p></div><div class="jumbo">★ 165,717</div><a class="chip" href="https://huarun.win/apps/clash-verge-rev"><img src="/annual/2026/assets/app-icons/clash-verge-rev.webp" loading="lazy" decoding="async" alt="">Clash Verge Rev</a><p>前两名早早跨过十万星。FlClash 总数还不到榜首一半，可要是只看最近 30 天，风向立马反过来了。</p></div><div><ol class="rows"><li><a class="" href="https://huarun.win/apps/clash-verge-rev"><i>01</i><img src="/annual/2026/assets/app-icons/clash-verge-rev.webp" loading="lazy" decoding="async" alt=""><span>Clash Verge Rev</span><b>165,717</b></a></li><li><a class="" href="https://huarun.win/apps/v2rayn"><i>02</i><img src="/annual/2026/assets/app-icons/v2rayn-20261011-v1.webp" loading="lazy" decoding="async" alt=""><span>v2rayN</span><b>123,156</b></a></li><li><a class="" href="https://huarun.win/apps/flclash"><i>03</i><img src="/annual/2026/assets/app-icons/flclash-20261219-v1.webp" loading="lazy" decoding="async" alt=""><span>FlClash</span><b>71,160</b></a></li><li><a class="" href="https://huarun.win/apps/v2rayng"><i>04</i><img src="/annual/2026/assets/app-icons/v2rayng-20260916-v1.webp" loading="lazy" decoding="async" alt=""><span>v2rayNG</span><b>68,015</b></a></li><li><a class="" href="https://huarun.win/apps/clash-meta-for-android"><i>05</i><img src="/annual/2026/assets/app-icons/clash-meta-for-android.webp" loading="lazy" decoding="async" alt=""><span>Clash Meta for Android</span><b>51,726</b></a></li><li><a class="" href="https://huarun.win/apps/sing-box"><i>06</i><img src="/annual/2026/assets/app-icons/sing-box-20261219-v1.webp" loading="lazy" decoding="async" alt=""><span>sing-box</span><b>41,048</b></a></li><li><a class="" href="https://huarun.win/apps/shadowsocks-android"><i>07</i><img src="/annual/2026/assets/app-icons/shadowsocks-android.webp" loading="lazy" decoding="async" alt=""><span>Shadowsocks Android</span><b>36,895</b></a></li><li><a class="" href="https://huarun.win/apps/hiddify"><i>08</i><img src="/annual/2026/assets/app-icons/hiddify-20260916-v1.webp" loading="lazy" decoding="async" alt=""><span>Hiddify</span><b>35,183</b></a></li><li><a class="" href="https://huarun.win/apps/goodbyedpi"><i>09</i><img src="/annual/2026/assets/app-icons/goodbyedpi-20261113-v1.webp" loading="lazy" decoding="async" alt=""><span>GoodbyeDPI</span><b>28,929</b></a></li><li><a class="" href="https://huarun.win/apps/openclash"><i>10</i><img src="/annual/2026/assets/app-icons/openclash-20261011-v1.webp" loading="lazy" decoding="async" alt=""><span>OpenClash</span><b>28,591</b></a></li></ol></div></div></div><div class="notes"><a class="source" href="https://huarun.win/?sort=stars">完整开源榜 ↗</a></div></div>
-      <div class="foot"><a href="#growth">↑　上一页</a><a href="#voices">下一页　↓</a></div>
-    </section>
-<section id="voices" class="page rose" data-title="Clash 正统之争" data-line="新应用打出「经典回归」，引发与原 Clash for Windows 作者的隔空交锋。" aria-label="Clash 正统之争">
+<section id="reality" class="page leaf" data-title="RPRX 痛斥 REALITY 误用" data-line="Xray-core 创始人点名 REALITY 乱象，后来直接把警告写进内核" aria-label="RPRX 痛斥 REALITY 误用">
       <div class="inner"><div class="eyebrow">04　/　这一年的人 <span>2026</span></div>
-      <div class="body"><div class="heading"><h2>Clash 正统之争</h2><p>九月，新应用 Clash by Hako 打出「经典回归」，引发与 Clash for Windows 作者的隔空交锋。</p></div><div class="quotes"><blockquote><span>“</span><div>除了图标和名称我没见到<span class="nw">哪里有经典。</span></div><footer><img src="/annual/2026/assets/people-avatars/fndroid.webp" loading="lazy" decoding="async" alt="fndroid"><div><a class="source" href="https://huarun.win/people/fndroid">Fndroid ↗</a><small>09.13　Clash for Windows</small></div></footer></blockquote><blockquote><span>“</span><div>Clash 属于广大用户，用户爱用的 Clash 才是 Clash，<span class="nw">开源且免费。</span></div><footer><img src="/annual/2026/assets/people-avatars/tokenpls.webp" loading="lazy" decoding="async" alt="tokenpls"><div><a class="source" href="https://huarun.win/people/tokenpls">tokenpls ↗</a><small>09.14　Clash by Hako</small></div></footer></blockquote></div></div></div>
-      <div class="foot"><a href="#github">↑　上一页</a><a href="#farewell">下一页　↓</a></div>
+      <div class="body"><div class="split"><div><div class="heading"><h2>RPRX 痛斥 REALITY 误用</h2><p>三月自建节点集中被封，Xray-core 创始人下场拆解配置乱象</p></div><blockquote><span>“</span><div>看网上说 REALITY 不封就乱来<span class="nw">随便造。</span></div><footer><img src="/annual/2026/assets/people-avatars/rprx.webp" loading="lazy" decoding="async" alt="rprx"><div><a class="source" href="https://huarun.win/people/rprx">RPRX ↗</a><small>03.04　Xray-core 创始人</small></div></footer></blockquote></div><div><article><time>03.04</time><h3>热门机房叠加非 443</h3><p>搬瓦工、DMIT 脏 IP 段叠高位端口，本就不像正常 HTTPS。</p></article><article><time>03.18</time><h3>再批「偷苹果」泛滥</h3><p>高位端口、偷 Apple 仍遍地可见，RPRX 预告加入配置检测。</p></article><article><time>03.21</time><h3>警告正式写进内核</h3><p>Xray-core 提交检测，对非 443 与 Apple、iCloud 目标打印 warning。</p></article></div></div></div></div>
+      <div class="foot"><a class="next-page" href="#clash" aria-label="下一页">↓</a></div>
     </section>
-<section id="farewell" class="page dusk" data-title="停更与归档" data-line="代码不再更新，但陪过我们的一段路值得留档。" aria-label="停更与归档">
+<section id="clash" class="page rose" data-title="Clash 正统之争" data-line="新应用打出「经典回归」，引发与原 Clash for Windows 作者的隔空交锋" aria-label="Clash 正统之争">
       <div class="inner"><div class="eyebrow">04　/　这一年的人 <span>2026</span></div>
-      <div class="body"><div class="split"><div><div class="heading"><h2>停更与归档</h2><p>代码不再往前走，但老版本与提交都留在那儿。</p></div><div class="archiveArt"><img src="/annual/2026/assets/app-icons/daed-20261011-v1.webp" loading="lazy" decoding="async" alt=""><img src="/annual/2026/assets/app-icons/clash-xiaoy-20261011-v1.webp" loading="lazy" decoding="async" alt=""><img src="/annual/2026/assets/app-icons/nekobox-for-android.webp" loading="lazy" decoding="async" alt=""><img src="/annual/2026/assets/app-icons/aerobox-for-android-20260916-v1.webp" loading="lazy" decoding="async" alt=""></div></div><div><article><time>09.24</time><h3><a class="source" href="https://huarun.win/apps/daed">daed ↗</a></h3><p>dae Web 面板仓库归档。</p></article><article><time>09.24</time><h3><a class="source" href="https://huarun.win/apps/clash-xiaoy">clash-xiaoy ↗</a></h3><p>仓库归档，停止维护。</p></article><article><time>11.21</time><h3><a class="source" href="https://huarun.win/apps/nekobox-for-android">NekoBox for Android ↗</a></h3><p>未找到合适接手人，作者发文告别并归档。</p></article><article><time>12.04</time><h3><a class="source" href="https://huarun.win/apps/aerobox-for-android">AeroBox for Android ↗</a></h3><p>仓库转为只读，停止更新。</p></article></div></div></div></div>
-      <div class="foot"><a href="#voices">↑　上一页</a><a href="#thanks">下一页　↓</a></div>
+      <div class="body"><div class="heading"><h2>Clash 正统之争</h2><p>九月，新应用 Clash by Hako 打出「经典回归」，引发与 Clash for Windows 作者的隔空交锋</p></div><div class="quotes"><blockquote><span>“</span><div>除了图标和名称我没见到<span class="nw">哪里有经典。</span></div><footer><img src="/annual/2026/assets/people-avatars/fndroid.webp" loading="lazy" decoding="async" alt="fndroid"><div><a class="source" href="https://huarun.win/people/fndroid">Fndroid ↗</a><small>09.13　Clash for Windows</small></div></footer></blockquote><blockquote><span>“</span><div>Clash 属于广大用户，用户爱用的 Clash 才是 Clash，<span class="nw">开源且免费。</span></div><footer><img src="/annual/2026/assets/people-avatars/tokenpls.webp" loading="lazy" decoding="async" alt="tokenpls"><div><a class="source" href="https://huarun.win/people/tokenpls">tokenpls ↗</a><small>09.14　Clash by Hako</small></div></footer></blockquote></div></div></div>
+      <div class="foot"><a class="next-page" href="#archive" aria-label="下一页">↓</a></div>
     </section>
-<section id="thanks" class="page ocean" data-title="致每一位贡献者" data-line="谢谢你为陌生人写下的那一行代码。" aria-label="致每一位贡献者">
+<section id="archive" class="page dusk" data-title="停更与下架" data-line="项目止步于此，但他们的贡献不会被遗忘" aria-label="停更与下架">
+      <div class="inner"><div class="eyebrow">04　/　这一年的人 <span>2026</span></div>
+      <div class="body"><div class="split"><div><div class="heading"><h2>停更与下架</h2><p>项目止步于此，但他们的贡献不会被遗忘</p></div><div class="archiveArt"><img src="/annual/2026/assets/app-icons/daed-20261011-v1.webp" loading="lazy" decoding="async" alt=""><img src="/annual/2026/assets/app-icons/clash-xiaoy-20261011-v1.webp" loading="lazy" decoding="async" alt=""><img src="/annual/2026/assets/app-icons/clash-lite-20261011-v1.webp" loading="lazy" decoding="async" alt=""><img src="/annual/2026/assets/app-icons/nekobox-for-android.webp" loading="lazy" decoding="async" alt=""><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#12171e"/><path fill="#ffdfa3" d="M6 6h4v4H6zm5 0h4v4h-4zm5 0h4v4h-4zm5 0h4v4h-4zm0 5h4v4h-4zm-5 5h4v4h-4zm-5 5h4v4h-4z"/></svg><img src="/annual/2026/assets/app-icons/aerobox-for-android-20260916-v1.webp" loading="lazy" decoding="async" alt=""></div></div><div><article><time>09.24</time><h3><a class="source" href="https://huarun.win/apps/daed">daed ↗</a></h3></article><article><time>09.24</time><h3><a class="source" href="https://huarun.win/apps/clash-xiaoy">clash-xiaoy ↗</a></h3></article><article><time>11.01</time><h3><a class="source" href="https://huarun.win/apps/clash-lite">Clash Lite 下架 ↗</a></h3></article><article><time>11.21</time><h3><a class="source" href="https://huarun.win/apps/nekobox-for-android">NekoBox for Android ↗</a></h3></article><article><time>11.28</time><h3><a class="source" href="https://huarun.win/rules/blackmatrix7-rules">blackmatrix7 规则集 ↗</a></h3></article><article><time>12.04</time><h3><a class="source" href="https://huarun.win/apps/aerobox-for-android">AeroBox for Android ↗</a></h3></article></div></div></div></div>
+      <div class="foot"><a class="next-page" href="#thanks" aria-label="下一页">↓</a></div>
+    </section>
+<section id="thanks" class="page ocean" data-title="致每一位贡献者" data-line="谢谢你为陌生人写下的那一行代码" aria-label="致每一位贡献者">
       <div class="inner"><div class="eyebrow">05　/　华润赢这一年 <span>2026</span></div>
-      <div class="body"><div class="split"><div><div class="heading"><h2>致每一位贡献者</h2><p>有人维护协议，有人把复杂配置做成手机上的一个开关，也有人深夜替陌生人复现过一次报错。</p></div><p>11 月，一名仅提交过代码的外部贡献者被捕。更多名字从未出现在首页，却承担着看不见的风险。</p></div><div><div class="wall"><a class="" href="https://huarun.win/people/rprx"><img src="/annual/2026/assets/people-avatars/rprx.webp" loading="lazy" decoding="async" alt="rprx"><span>RPRX</span></a><a class="" href="https://huarun.win/people/nekohasekai"><img src="/annual/2026/assets/people-avatars/nekohasekai.webp" loading="lazy" decoding="async" alt="nekohasekai"><span>nekohasekai</span></a><a class="" href="https://huarun.win/people/wwqgtxx"><img src="/annual/2026/assets/people-avatars/wwqgtxx.webp" loading="lazy" decoding="async" alt="wwqgtxx"><span>wwqgtxx</span></a><a class="" href="https://huarun.win/people/tobyxdd"><img src="/annual/2026/assets/people-avatars/tobyxdd.webp" loading="lazy" decoding="async" alt="tobyxdd"><span>tobyxdd</span></a><a class="" href="https://huarun.win/people/klzgrad"><img src="/annual/2026/assets/people-avatars/klzgrad.webp" loading="lazy" decoding="async" alt="klzgrad"><span>klzgrad</span></a><a class="" href="https://huarun.win/people/n-yarvex"><img src="/annual/2026/assets/people-avatars/n-yarvex.webp" loading="lazy" decoding="async" alt="n-yarvex"><span>nyarvex</span></a><a class="" href="https://huarun.win/people/chen08209"><img src="/annual/2026/assets/people-avatars/chen08209.webp" loading="lazy" decoding="async" alt="chen08209"><span>chen08209</span></a><a class="" href="https://huarun.win/people/tokenpls"><img src="/annual/2026/assets/people-avatars/tokenpls.webp" loading="lazy" decoding="async" alt="tokenpls"><span>tokenpls</span></a><a class="" href="https://huarun.win/people/2dust"><img src="/annual/2026/assets/people-avatars/2dust.webp" loading="lazy" decoding="async" alt="2dust"><span>2dust</span></a></div></div></div></div><div class="notes"><a class="source" href="https://huarun.win/people">更多维护者与贡献者 ↗</a></div></div>
-      <div class="foot"><a href="#farewell">↑　上一页</a><a href="#end">下一页　↓</a></div>
+      <div class="body"><div class="split"><div><div class="heading"><h2>致每一位贡献者</h2><p>有人维护协议，有人把复杂配置做成手机上的一个开关，也有人深夜替陌生人复现过一次报错</p></div><p>更多名字不为人熟知，却同样承担着风险。</p></div><div><div class="wall"><a class="" href="https://huarun.win/people/rprx"><img src="/annual/2026/assets/people-avatars/rprx.webp" loading="lazy" decoding="async" alt="rprx"><span>RPRX</span></a><a class="" href="https://huarun.win/people/nekohasekai"><img src="/annual/2026/assets/people-avatars/nekohasekai.webp" loading="lazy" decoding="async" alt="nekohasekai"><span>nekohasekai</span></a><a class="" href="https://huarun.win/people/wwqgtxx"><img src="/annual/2026/assets/people-avatars/wwqgtxx.webp" loading="lazy" decoding="async" alt="wwqgtxx"><span>wwqgtxx</span></a><a class="" href="https://huarun.win/people/tobyxdd"><img src="/annual/2026/assets/people-avatars/tobyxdd.webp" loading="lazy" decoding="async" alt="tobyxdd"><span>tobyxdd</span></a><a class="" href="https://huarun.win/people/klzgrad"><img src="/annual/2026/assets/people-avatars/klzgrad.webp" loading="lazy" decoding="async" alt="klzgrad"><span>klzgrad</span></a><a class="" href="https://huarun.win/people/n-yarvex"><img src="/annual/2026/assets/people-avatars/n-yarvex.webp" loading="lazy" decoding="async" alt="n-yarvex"><span>nyarvex</span></a><a class="" href="https://huarun.win/people/chen08209"><img src="/annual/2026/assets/people-avatars/chen08209.webp" loading="lazy" decoding="async" alt="chen08209"><span>chen08209</span></a><a class="" href="https://huarun.win/people/tokenpls"><img src="/annual/2026/assets/people-avatars/tokenpls.webp" loading="lazy" decoding="async" alt="tokenpls"><span>tokenpls</span></a><a class="" href="https://huarun.win/people/2dust"><img src="/annual/2026/assets/people-avatars/2dust.webp" loading="lazy" decoding="async" alt="2dust"><span>2dust</span></a></div></div></div></div><div class="notes"><a class="source" href="https://huarun.win/people">更多维护者与贡献者 ↗</a></div></div>
+      <div class="foot"><a class="next-page" href="#end" aria-label="下一页">↓</a></div>
     </section>
-<section id="end" class="page final" data-title="新的一年" data-line="光华长润，来日常赢。" aria-label="新的一年">
+<section id="end" class="page final" data-title="新的一年" data-line="光华长润，来日常赢" aria-label="新的一年">
       <canvas aria-hidden="true"></canvas><div class="inner"><div class="eyebrow">05　/　华润赢这一年 <span>2026</span></div>
-      <div class="body"><div class="closing"><h2>新的一年</h2><p>光华长润，来日常赢。</p><button class="posterButton">保存年度海报　↗</button></div></div></div>
-      <div class="foot"><a href="#thanks">↑　上一页</a><span class="foot-next"><a href="https://huarun.win/corrections" target="_blank" rel="noopener noreferrer">投稿与纠错　↗</a><a href="#cover">回到封面　↑</a></span></div>
+      <div class="body"><div class="closing"><h2>新的一年</h2><p>光华长润，来日常赢</p><button class="posterButton">保存年度海报　↗</button></div></div></div>
+      <div class="foot"><a href="https://huarun.win/corrections" target="_blank" rel="noopener noreferrer">投稿与纠错　↗</a><a href="#cover">回到封面　↑</a></div>
     </section>
 </main>
 <aside aria-hidden="true"></aside><div id="safari-edge" aria-hidden="true"></div>
@@ -724,7 +804,7 @@ function wallArtwork(ctx,w,h,compact) {
 }
 
 // Only allocate the closing background when the reader reaches the last page.
-function observeArt(canvas,setup) {
+function observeArt(canvas,setup,onEnter) {
   const ctx=canvas.getContext('2d');
   let visible=false,frame,draw;
   function refresh() {
@@ -742,11 +822,15 @@ function observeArt(canvas,setup) {
     }
     tick(performance.now());
   }
-  new IntersectionObserver(([entry])=>{
-    visible=entry.isIntersecting;
+  new IntersectionObserver(entries=>{
+    // Adjacent pages touch at the fold even when the canvas has no visible area.
+    const next=entries.at(-1).intersectionRatio>=.001;
+    if(next===visible)return;
+    visible=next;
+    if (visible) onEnter?.();
     if (!visible) draw=null;
     refresh();
-  }).observe(canvas);
+  },{threshold:.001}).observe(canvas);
   new ResizeObserver(refresh).observe(canvas);
   still.addEventListener('change',refresh);
   document.addEventListener('visibilitychange',refresh);
@@ -756,17 +840,19 @@ function observeArt(canvas,setup) {
 function startArtwork(){
   const refreshEnd=observeArt(document.querySelector('#end canvas'),(ctx,w,h)=>{
     const paint=wallArtwork(ctx,w,h,matchMedia('(max-width:760px) and (orientation:portrait)').matches);
-    if (still.matches || compactMotion.matches) {
+    if (still.matches) {
       paint(0);
       return;
     }
+    // Limit redraws on narrow and touch screens without slowing the light trails.
+    const frameInterval=compactMotion.matches ? 32 : 16;
     const background=document.createElement('canvas');
     background.width=ctx.canvas.width;
     background.height=ctx.canvas.height;
     background.getContext('2d').drawImage(ctx.canvas,0,0);
     let last=-Infinity;
     return now=>{
-      if(now-last>=16){
+      if(now-last>=frameInterval){
         last=now;
         ctx.drawImage(background,0,0,w,h);
         paint(now);
@@ -786,8 +872,8 @@ function startCover(){
   const refresh=observeArt(button.querySelector('canvas'),(ctx,w,h)=>{
     if (!atlas.complete || !atlas.naturalWidth) return;
     button.classList.add('ready');
-    button.disabled=still.matches || compactMotion.matches;
-    if (still.matches || compactMotion.matches) start=-Infinity;
+    button.disabled=still.matches;
+    if (still.matches) start=-Infinity;
     start??=performance.now();
     return now=>{
       const elapsed=now-start;
@@ -795,10 +881,14 @@ function startCover(){
       drawYear(ctx,w,h,elapsed,again);
       return elapsed<2000;
     };
+  },()=>{
+    // Resize and image loading can redraw the same visit without restarting it.
+    start=undefined;
+    again=false;
   });
   atlas.addEventListener('load',refresh);
   button.onclick=()=>{
-    if(still.matches || compactMotion.matches)return;
+    if(still.matches)return;
     if(again && performance.now()-start<1900) return;
     start=performance.now();
     again=true;
@@ -875,12 +965,19 @@ function createPageScroll({sections, still, onProgress, onSettled = () => {}}) {
     const height = window.visualViewport?.height;
     return Number.isFinite(height) && height > 0 ? height : innerHeight;
   }
-  const currentPageIndex = () => Math.max(0, sections.findLastIndex(
-    page => page.getBoundingClientRect().top <= viewportHeight() / 2
-  ));
+  // Keep only the index. A resize or late image load can move every boundary.
+  let visibleIndex = 0;
+  function currentPageIndex(height = viewportHeight()) {
+    const middle = height / 2;
+    const rect = sections[visibleIndex].getBoundingClientRect();
+    if (rect.top <= middle && middle < rect.bottom) return visibleIndex;
+    visibleIndex = Math.max(0, sections.findLastIndex(page => page.getBoundingClientRect().top <= middle));
+    return visibleIndex;
+  }
   function progress() {
-    const range = Math.max(1, document.documentElement.scrollHeight - viewportHeight());
-    onProgress(currentPageIndex(), Math.min(1, Math.max(0, scrollY / range)));
+    const height = viewportHeight();
+    const range = Math.max(1, document.documentElement.scrollHeight - height);
+    onProgress(currentPageIndex(height), Math.min(1, Math.max(0, scrollY / range)));
   }
   function enabled() {
     return !still.matches && !document.querySelector('dialog[open]') && !(window.visualViewport?.scale > 1);
@@ -894,8 +991,8 @@ function createPageScroll({sections, still, onProgress, onSettled = () => {}}) {
   function position(index, edge) {
     const rect = sections[index].getBoundingClientRect();
     const top = scrollY + rect.top;
-    const bottom = Math.max(top, scrollY + rect.bottom - viewportHeight());
     if (edge === 'top') return top;
+    const bottom = Math.max(top, scrollY + rect.bottom - viewportHeight());
     if (edge === 'bottom') return bottom;
     return Math.max(top, Math.min(scrollY, bottom));
   }
@@ -1076,23 +1173,48 @@ function createPageScroll({sections, still, onProgress, onSettled = () => {}}) {
 }
 
 const sections = [...document.querySelectorAll('section')];
-const pageHash = index => '#page/' + (index + 1);
+const pageHash = index => index === 0 ? '' : '#' + sections[index].id;
+// Freeze both orders from before the switch to named links. Never reorder these
+// lists when editing the report. The public edition also covers offline copies.
+const publishedPages = [
+  'cover','numbers','timeline','timeline-2','spring','alerts','choice','top','ios',
+  'android','windows','macos','growth','github','voices','farewell','thanks','end'
+];
+const previewPages = [
+  'cover','overview','transit','airport-exits','client-lock','top','ios','android',
+  'windows','github','growth','reality','clash','archive','thanks','end'
+];
+const legacyPages = location.protocol === 'file:' || ['huarun.win','huarunwin.github.io'].includes(location.hostname)
+  ? publishedPages : previewPages;
+const legacyIds = new Map([
+  ['numbers','overview'], ['spring','transit'], ['alerts','airport-exits'],
+  ['choice','client-lock'], ['reality-safety','reality'], ['voices','clash'], ['farewell','archive'],
+  ['timeline','overview'], ['timeline-2','overview'], ['macos','top']
+]);
 function indexFromHash(hash) {
   const match = /^#page\/([1-9]\d*)$/.exec(hash);
-  if (match) return Number(match[1]) <= sections.length ? Number(match[1]) - 1 : 0;
-  // Previously shared links use the stable section IDs, e.g. #github.
-  return Math.max(0, sections.findIndex(section => '#' + section.id === hash));
+  const id = match ? legacyPages[Number(match[1]) - 1] : hash.slice(1);
+  const target = legacyIds.get(id) ?? id;
+  return Math.max(0, sections.findIndex(section => section.id === target));
 }
 function syncPageHash(index) {
   const hash = pageHash(index);
-  if (location.hash !== hash) history.replaceState(history.state, '', hash);
+  if (location.hash !== hash) history.replaceState(history.state, '', hash || location.href.split('#')[0]);
 }
 
-// Keep semantic anchors in static HTML for readers without JavaScript.
-const pageLinks = '#contents a[href^="#"], .foot a[href^="#"]';
-for (const link of document.querySelectorAll(pageLinks)) {
-  link.setAttribute('href', pageHash(indexFromHash(link.hash)));
+// Keep public site links on the current reading-site domain. The static HTML
+// uses huarun.win as its canonical host, while the Pages entry rewrites only
+// clickable anchors when it is opened on huarunwin.github.io.
+if (location.hostname === 'huarunwin.github.io') {
+  for (const link of document.querySelectorAll('a[href^="https://huarun.win/"]')) {
+    const href = link.getAttribute('href');
+    if (!href) continue;
+    link.setAttribute('href', 'https://huarunwin.github.io' + href.slice('https://huarun.win'.length));
+  }
 }
+
+const pageLinks = '#contents a[href^="#"], .foot a[href^="#"]';
+
 const contents = document.querySelector('dialog');
 const menu = document.querySelector('#menu');
 menu.onclick = () => {
@@ -1115,15 +1237,95 @@ document.addEventListener('click', event => {
 });
 const progress = document.querySelector('aside');
 const still = matchMedia('(prefers-reduced-motion: reduce)');
+let pageFitTimer;
+let lastScrollAt = -Infinity;
+function visibleHeight(){
+  const height=globalThis.visualViewport?.height;
+  const fallback=Number(globalThis.innerHeight||document.documentElement?.clientHeight||0);
+  return Number.isFinite(height)&&height>0 ? height : fallback;
+}
+function fitPageLayout(){
+  const height=visibleHeight();
+  const root=document.documentElement;
+  if(!root || globalThis.visualViewport?.scale>1)return;
+  const wide=matchMedia('(min-width:761px)').matches;
+  const wasCompact=root.classList.contains('height-compact');
+  // Hysteresis prevents Safari's toolbar animation from toggling the layout
+  // mode while the reader is moving between the expanded and collapsed bars.
+  const compact=wasCompact ? height<760 : height<700;
+  root.classList.toggle('height-compact',compact);
+  for(const section of sections){
+    const inner=section.querySelector('.inner');
+    if(inner)inner.removeAttribute('style');
+    section.classList.remove('content-compact');
+    const body=section.querySelector('.body');
+    if(!body)continue;
+    const style=getComputedStyle(section);
+    const padding=parseFloat(style.paddingTop)+parseFloat(style.paddingBottom);
+    // The chapter label and source notes also take space above the footer.
+    const overflow=wide ? inner.offsetHeight>height-padding
+      : body.scrollHeight>Math.max(340,height-padding-16);
+    if(overflow)section.classList.add('content-compact');
+  }
+  if(compact || wide){
+    for(const section of sections){
+      const inner=section.querySelector('.inner');
+      if(!inner || (wide && !section.classList.contains('content-compact')))continue;
+      // `zoom` only affects the inner content. Section padding stays at its
+      // compact values, so measure the content and reserve that padding before
+      // calculating the scale. Measuring the section as a whole leaves the
+      // padding counted twice and can still push the footer below the viewport.
+      const style=getComputedStyle(section);
+      const padding=(parseFloat(style.paddingTop)||0)+(parseFloat(style.paddingBottom)||0);
+      // Animated children can extend the scroll bounds during their entrance.
+      const natural=wide ? inner.offsetHeight : inner.scrollHeight;
+      // Keep a small safety band for fractional zoom rounding and the fixed
+      // Safari edge overlay. This also covers the shorter visual viewport that
+      // appears while Chrome/Safari's bottom toolbar is expanded.
+      const room=Math.max(320,height-padding-12);
+      if(natural<=room+1)continue;
+      // A final page-level scale keeps short viewports readable without
+      // letting a long list push the footer behind Safari's toolbar.
+      inner.setAttribute('style','zoom:'+Math.max(.62,Math.min(1,room/natural)).toFixed(3));
+    }
+  }
+}
+function schedulePageFit(){
+  clearTimeout(pageFitTimer);
+  pageFitTimer=setTimeout(()=>{
+    if(performance.now()-lastScrollAt<220){schedulePageFit();return;}
+    fitPageLayout();
+  },240);
+}
+fitPageLayout();
+document.fonts?.ready?.then(schedulePageFit);
+addEventListener('load',schedulePageFit,{once:true});
+globalThis.setTimeout?.(schedulePageFit,900);
+document.addEventListener('load',event=>{
+  if(event.target?.tagName==='IMG')schedulePageFit();
+},true);
+addEventListener('scroll',()=>{lastScrollAt=performance.now()},{passive:true});
+addEventListener('resize',schedulePageFit,{passive:true});
+globalThis.visualViewport?.addEventListener?.('resize',schedulePageFit,{passive:true});
+const header=document.querySelector('header');
+const folio=document.querySelector('#folio');
+let displayedIndex=-1;
 const {currentPageIndex, goToPage, stop: stopPaging} = createPageScroll({
-  sections, still, onSettled: syncPageHash,
+  sections, still,
+  onSettled(index){
+    syncPageHash(index);
+    // A rapid reversal can finish before the observer reports the new page.
+    // Adding an existing class leaves a running or completed animation alone.
+    sections[index].classList.add('arrive');
+  },
   onProgress(index, fraction) {
-    const page=sections[index], header=document.querySelector('header');
-    const base=getComputedStyle(page).getPropertyValue('--base').trim()||'#081e29';
-    header.classList.toggle('light',page.classList.contains('paper'));
-    header.style.setProperty('--hb',base);
-    document.documentElement.style.setProperty('--edge-bg',base);
-    document.querySelector('#folio').textContent=String(index+1).padStart(2,'0')+' / '+sections.length;
+    if(index!==displayedIndex){
+      displayedIndex=index;
+      const base=getComputedStyle(sections[index]).getPropertyValue('--base').trim()||'#081e29';
+      header.style.setProperty('--hb',base);
+      document.documentElement.style.setProperty('--edge-bg',base);
+      folio.textContent=String(index+1).padStart(2,'0')+' / '+sections.length;
+    }
     progress.style.transform = 'scaleX(' + fraction + ')';
   }
 });
@@ -1141,11 +1343,15 @@ addEventListener('hashchange', restorePage);
 restorePage();
 startArtwork();
 const entrances=new IntersectionObserver(entries=>{
-  for(const entry of entries) if(entry.isIntersecting){
-    entry.target.classList.add('arrive');
-    entrances.unobserve(entry.target);
+  for(const {target,intersectionRatio} of entries){
+    // Adjacent pages can touch the viewport edge without any content in view.
+    if(intersectionRatio>=0.08){
+      target.classList.add('arrive');
+    }else if(intersectionRatio<0.001){
+      target.classList.remove('arrive');
+    }
   }
-},{threshold:0.08});
+},{threshold:[0.001,0.08]});
 sections.forEach(section=>entrances.observe(section));
 const poster=document.querySelector('#poster');
 const address=document.querySelector('#address');
@@ -1301,10 +1507,10 @@ function drawPosterOrnament(ctx,y,accent){
   ctx.restore();
 }
 function drawMetricsBar(ctx,y,accent){
-  const items=Array.from(document.querySelectorAll('#numbers .metric')).map(el=>{
+  const items=Array.from(document.querySelectorAll('#overview .metric')).map(el=>{
     const strong=el.querySelector('strong')?.textContent?.trim()||'';
     const raw=el.textContent.replace(strong,'').trim();
-    const label=raw.replace(/^[款个份]\s*/,'').replace(/^翻墙应用$/,'翻墙客户端');
+    const label=raw.replace(/^[款个份]\s*/,'');
     return [strong,label];
   });
   const metrics=items.length===4?items:[['237','翻墙客户端'],['34','翻墙服务端'],['6','订阅工具'],['34','规则配置']];
@@ -1437,8 +1643,8 @@ function drawSectionCard(ctx,selected,accent,canDrawImg,topY){
     ctx.restore();
     return;
   }
-  if(selected.id==='numbers'){
-    // Concentric 311 emblem + 4-column metric bar
+  if(selected.id==='overview'){
+    // Concentric ecosystem total + 4-column metric bar
     ctx.save();
     const cx=540, cy=652;
     for(const [r,dash] of [[156,[]],[126,[6,8]],[96,[]]]){
@@ -1451,37 +1657,14 @@ function drawSectionCard(ctx,selected,accent,canDrawImg,topY){
     glow.addColorStop(0,accent+'2c');glow.addColorStop(1,accent+'00');
     ctx.fillStyle=glow;ctx.beginPath();ctx.arc(cx,cy,156,0,tau);ctx.fill();
     ctx.textAlign='center';
+    const center=selected.querySelector('.orbit strong');
+    const centerTotal=center?.childNodes[0]?.textContent?.trim()||'311';
     ctx.fillStyle=accent;ctx.font='400 84px Georgia, serif';
-    ctx.fillText('311',cx,cy+18);
+    ctx.fillText(centerTotal,cx,cy+18);
     ctx.fillStyle='#cfe0e2';ctx.font='500 20px '+posterFontSans;
-    drawTracked(ctx,'四类合计',cx,cy+56,6,'center');
+    drawTracked(ctx,center?.querySelector('small')?.textContent||'生态条目',cx,cy+56,3,'center');
     ctx.restore();
     drawMetricsBar(ctx,886,accent);
-    return;
-  }
-  const timeline=Array.from(selected.querySelectorAll('.timeline li')).slice(0,6);
-  if(timeline.length){
-    ctx.save();
-    ctx.fillStyle='#061b26cc';
-    ctx.beginPath();ctx.roundRect(x,cardY,w,cardH,20);ctx.fill();
-    ctx.strokeStyle=accent+'36';ctx.lineWidth=1.5;ctx.stroke();
-    const padY=62, step=(cardH-padY*2)/Math.max(1,timeline.length-1);
-    const firstY=cardY+padY, lastY=firstY+step*(timeline.length-1);
-    ctx.strokeStyle=accent+'3a';ctx.lineWidth=1.5;
-    ctx.beginPath();ctx.moveTo(x+150,firstY);ctx.lineTo(x+150,lastY);ctx.stroke();
-    timeline.forEach((item,i)=>{
-      const ry=firstY+i*step;
-      const date=item.querySelector('time')?.textContent?.trim()||'';
-      const head=item.querySelector('h3')?.textContent?.trim()||'';
-      ctx.fillStyle=accent;
-      ctx.font='600 24px '+posterFontMono;
-      ctx.fillText(date,x+44,ry+8);
-      ctx.beginPath();ctx.arc(x+150,ry,6,0,tau);ctx.fill();
-      ctx.fillStyle='#f7f1df';
-      ctx.font='500 29px '+posterFontSans;
-      ctx.fillText(head,x+184,ry+9,w-224);
-    });
-    ctx.restore();
     return;
   }
   const quotes=Array.from(selected.querySelectorAll('blockquote')).slice(0,2);
@@ -1572,11 +1755,10 @@ function openPoster(targetIndex){
   const hasAtlas=canDrawImg && atlas.complete && atlas.naturalWidth;
   const isCover=selected.id==='cover';
   const isEnd=selected.id==='end';
-  const isPaper=selected.classList.contains('paper');
   const computed=getComputedStyle(selected);
-  const shade=isCover?'#113c4b':isEnd?'#04131e':isPaper?'#1f4844':(computed.getPropertyValue('--shade').trim()||'#145256');
-  const base=isCover?'#082130':isEnd?'#04131e':isPaper?'#0b2226':(computed.getPropertyValue('--base').trim()||'#081e29');
-  const accent=isCover||isEnd||isPaper?'#ffcf8d':(computed.getPropertyValue('--accent').trim()||'#ffcf8d');
+  const shade=isCover?'#113c4b':isEnd?'#04131e':(computed.getPropertyValue('--shade').trim()||'#145256');
+  const base=isCover?'#082130':isEnd?'#04131e':(computed.getPropertyValue('--base').trim()||'#081e29');
+  const accent=isCover||isEnd?'#ffcf8d':(computed.getPropertyValue('--accent').trim()||'#ffcf8d');
 
   drawPosterBackdrop(c,shade,base,accent,isCover);
 
@@ -1672,7 +1854,7 @@ function openPoster(targetIndex){
     drawTracked(c,selected.dataset.line,540,956,4.5,'center');
     c.fillStyle='#9bbbc2';
     c.font='400 23px '+posterFontSans;
-    drawTracked(c,'237 款翻墙客户端，致敬每一位维护者与同行者。',540,1034,1.4,'center');
+    drawTracked(c,'237 款翻墙客户端，致敬每一位维护者与同行者',540,1034,1.4,'center');
   } else {
     // Inner chapter poster
     const eyebrowText=(selected.querySelector('.eyebrow')?.textContent||'').replace(/2026\s*$/,'').replace(/\s+/g,' ').trim();
