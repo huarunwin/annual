@@ -546,6 +546,7 @@ h1 span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(1
 <dialog id="poster" aria-label="分享本页">
 <canvas width="1080" height="1440" aria-label="本页海报"></canvas>
 <img src="/annual/2026/assets/brand/annual-qr.svg" loading="eager" decoding="async" alt="">
+<img src="/annual/2026/assets/brand/annual-qr-pages.svg" loading="eager" decoding="async" alt="">
 <div class="posterControls"><form method="dialog"><button aria-label="关闭分享">关闭　×</button></form>
 <div class="actions"><button id="copy" aria-live="polite">复制链接</button>
 <a id="save" download>保存海报 ↓</a><button id="album" hidden>保存到相册</button></div></div>
@@ -1235,10 +1236,9 @@ function syncPageHash(index) {
   if (location.hash !== hash) history.replaceState(history.state, '', hash || location.href.split('#')[0]);
 }
 
-// Keep public site links on the current reading-site domain. The static HTML
-// uses huarun.win as its canonical host, while the Pages entry rewrites only
-// clickable anchors when it is opened on huarunwin.github.io.
-if (location.hostname === 'huarunwin.github.io') {
+// Keep links and sharing on the current public edition without changing canonical metadata.
+const onPages=location.hostname==='huarunwin.github.io';
+if (onPages) {
   for (const link of document.querySelectorAll('a[href^="https://huarun.win/"]')) {
     const href = link.getAttribute('href');
     if (!href) continue;
@@ -1427,7 +1427,9 @@ const copy=document.querySelector('#copy');
 const save=document.querySelector('#save');
 const album=document.querySelector('#album');
 const posterStatus=document.querySelector('#poster-status');
-const posterQr=document.querySelector('img[src$="annual-qr.svg"]');
+const shareBase=onPages?'https://huarunwin.github.io/annual/2026/':'https://huarun.win/annual/2026';
+const posterQr=document.querySelector(onPages?'img[src$="/annual-qr-pages.svg"]':'img[src$="/annual-qr.svg"]');
+const shareLink=index=>shareBase+pageHash(index);
 let posterUrl, albumPreview, posterGeneration=0;
 let copyTimer, copyAttempt=0;
 poster.onclose=()=>{
@@ -1714,7 +1716,7 @@ function drawPosterFooter(ctx,page,total,accent,canDrawImg){
   ctx.fillText('扫码看完整年度报告',72,1268);
   ctx.fillStyle='#9ad2d8';
   ctx.font='500 24px '+posterFontMono;
-  ctx.fillText('huarun.win/annual/2026',72,1318);
+  ctx.fillText(shareBase.slice('https://'.length),72,1318);
   // Right crisp QR badge
   const cardSize=192, cardX=1008-cardSize, cardY=1164;
   ctx.fillStyle='#ffffff';
@@ -1900,8 +1902,7 @@ async function openPoster(targetIndex){
   const board=poster.querySelector('canvas'), c=board.getContext('2d', {willReadFrequently:true});
   const canDrawImg=location.protocol!=='file:';
   const rows=Array.from(selected.querySelectorAll('.rows li')).slice(0,5);
-  const baseUrl=location.protocol==='file:'?document.querySelector('link[rel=canonical]').href:location.origin+location.pathname;
-  address.value=baseUrl+pageHash(index);
+  address.value=shareLink(index);
   address.hidden=true;
   copy.textContent='复制链接';
   save.hidden=usePhotoAlbum();
@@ -1912,10 +1913,14 @@ async function openPoster(targetIndex){
   const generation=++posterGeneration;
   save.setAttribute('aria-busy','true');
   poster.showModal();
-  if(canDrawImg && rows.length){
+  if(canDrawImg){
     c.clearRect(0,0,board.width,board.height);
-    await prepareRankingIcons(rows);
+    await Promise.allSettled([posterQr.decode(),prepareRankingIcons(rows)]);
     if(!poster.open || generation!==posterGeneration)return;
+    if(!posterQr.naturalWidth){
+      preparePosterSave(null);
+      return;
+    }
   }
   const hasAtlas=canDrawImg && atlas.complete && atlas.naturalWidth;
   const isCover=selected.id==='cover';
