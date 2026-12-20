@@ -19,7 +19,7 @@ header,.foot{display:flex;align-items:center;justify-content:space-between;left:
 header{--hb:#081e29;position:fixed;top:0;z-index:3;height:66px;background:linear-gradient(color-mix(in srgb,var(--hb) 96%,transparent),color-mix(in srgb,var(--hb) 86%,transparent) 62%,transparent);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);padding-bottom:6px;transition:color .3s}
 .brand{font-weight:600;font-size:17px;display:flex;align-items:center;gap:9px}
 .brand img{display:block;flex:none;border-radius:6.5px;box-shadow:0 2px 6px #0005,0 0 0 1px #ffffff1a}
-.foot{position:absolute;bottom:3svh;color:#ffecd4}
+.foot{position:absolute;bottom:3svh;justify-content:flex-end;gap:24px;font-size:13px}
 /* Let tall sections grow so their full contents remain scrollable between snap points. */
 section{position:relative;min-height:100svh;scroll-snap-align:start;scroll-snap-stop:always;isolation:isolate}
 .kicker,small,.num,.date{font-size:12px;font-weight:500;letter-spacing:.16em;font-variant-numeric:tabular-nums}
@@ -55,7 +55,6 @@ h3{font-size:clamp(18px,1.55vw,26px);font-weight:570;margin:0 0 8px;letter-spaci
 .nw{white-space:nowrap}
 .page a:hover,.page button:hover,.page summary:hover{color:var(--accent);text-decoration:none}
 .page a:focus-visible,.page button:focus-visible,.page summary:focus-visible{color:var(--accent);text-decoration:none;outline:1px solid color-mix(in srgb,var(--accent) 70%,transparent);outline-offset:4px;border-radius:4px}
-.page .foot{justify-content:flex-end;gap:24px;color:inherit;font-size:13px}
 .foot .next-page{display:grid;place-items:center;width:44px;height:44px;margin:-11px -12px -11px 0;font-size:22px;line-height:1;letter-spacing:0}
 .notes,.page .caption{font-size:13px;line-height:1.72;color:var(--dim)}
 .notes{margin-top:clamp(20px,3.4vh,54px)}
@@ -255,12 +254,10 @@ nav a{display:block;padding:11px 0;border-bottom:1px solid #ffffff29;font-size:1
  /* iPhone Safari's translucent bottom toolbar sits outside the small viewport. */
  section{min-height:100svh}
  .page>.inner,#cover .intro,#end .inner{transform:none}
- .foot,.page .foot{bottom:23px}
- #cover .foot,#end .foot{bottom:3svh}
- #cover .foot{justify-content:center}
+ #end .foot{bottom:3svh}
  header{height:56px}.brand{font-size:15px}.tools{gap:13px;font-size:13px}#folio{font-size:10px}
  .kicker,small{font-size:10px}
- .page{padding:72px 6vw 74px}.foot,.page .foot{font-size:12px;bottom:23px}
+ .page{padding:72px 6vw 74px}.foot{font-size:12px;bottom:23px}
  .eyebrow{font-size:11px;margin-bottom:20px}
  .split,.newcomers,.quotes,.portraits{display:flex;flex-direction:column;gap:20px}
  .split>div,.newcomers>div{width:100%}
@@ -418,7 +415,6 @@ h1 span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(1
  .year-art{height:min(36svh,calc(100svh - 202px));min-height:86px;margin:0 0 1svh}
  h1{font-size:5.5svh}
  .intro p{font-size:12px;margin-top:1svh}
- #cover .foot{bottom:3svh}
  #end{padding-block:62px}
  #end .eyebrow{margin-bottom:12px}
  .closing h2{margin:0;font-size:11svh}
@@ -444,7 +440,7 @@ h1 span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(1
 <div class="actions"><button id="copy">复制链接</button><a id="save" download>保存海报 ↓</a></div></div>
 <input aria-label="本页链接" id="address" readonly hidden></dialog>
 <main>
-<section data-title="2026翻墙年度报告" data-line="237 款翻墙客户端，陪我们走过这一年" id="cover" aria-labelledby="title">
+<section data-title="2026翻墙年度报告" data-line="山高愿有客行路，水深幸遇渡船人" id="cover" aria-labelledby="title">
 <canvas class="sky" aria-hidden="true"></canvas>
 <div class="intro">
 <div class="kicker">HUARUN.WIN　 /　 ANNUAL REVIEW</div>
@@ -453,9 +449,9 @@ h1 span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(1
 <img src="/annual/2026/assets/app-icons/clients-2026.webp" width="1152" height="1080" alt="">
 </button>
 <h1 id="title"><span>2026</span>翻墙年度报告</h1>
-<p>237 款翻墙客户端，陪我们走过这一年</p>
+<p>山高愿有客行路，水深幸遇渡船人</p>
 </div>
-<div class="foot"><a href="#overview">开始阅读　↓</a></div>
+<div class="foot"><a class="next-page" href="#overview" aria-label="开始阅读">↓</a></div>
 </section>
 <section id="overview" class="page ocean" data-title="翻墙的背后" data-line="每一次顺利翻墙，背后是数千名开发者的接力" aria-label="翻墙的背后">
       <div class="inner"><div class="eyebrow">01　/　这一年的墙 <span>2026</span></div>
