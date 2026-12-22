@@ -7,7 +7,7 @@
 <title>2026 翻墙年度报告｜客户端热度榜与年度大事 · 华润赢</title>
 <link rel="canonical" href="https://huarun.win/annual/2026">
 <meta name="description" content="国内中转退潮，
-机场跑路、封端，
+机场封端、跑路，
 自建成本上涨，VPS 一机难求。
 Shadowrocket 领跑 iOS，Clash Verge Rev 领衔桌面端，FlClash 居 Android 第一并换用 Concord 内核。">
 <meta name="robots" content="max-image-preview:large">
@@ -17,7 +17,7 @@ Shadowrocket 领跑 iOS，Clash Verge Rev 领衔桌面端，FlClash 居 Android 
 <meta property="og:url" content="https://huarun.win/annual/2026">
 <meta property="og:title" content="2026 翻墙年度报告">
 <meta property="og:description" content="国内中转退潮，
-机场跑路、封端，
+机场封端、跑路，
 自建成本上涨，VPS 一机难求。
 Shadowrocket 领跑 iOS，Clash Verge Rev 领衔桌面端，FlClash 居 Android 第一并换用 Concord 内核。">
 <meta property="og:image" content="https://huarun.win/annual/2026/assets/brand/annual-share.jpg">
@@ -28,12 +28,12 @@ Shadowrocket 领跑 iOS，Clash Verge Rev 领衔桌面端，FlClash 居 Android 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="2026 翻墙年度报告">
 <meta name="twitter:description" content="国内中转退潮，
-机场跑路、封端，
+机场封端、跑路，
 自建成本上涨，VPS 一机难求。
 Shadowrocket 领跑 iOS，Clash Verge Rev 领衔桌面端，FlClash 居 Android 第一并换用 Concord 内核。">
 <meta name="twitter:image" content="https://huarun.win/annual/2026/assets/brand/annual-share.jpg">
 <meta name="twitter:image:alt" content="237 个客户端图标拼成的「2026」与「翻墙年度报告」标题">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Report","name":"2026 翻墙年度报告","url":"https://huarun.win/annual/2026","description":"国内中转退潮，\n机场跑路、封端，\n自建成本上涨，VPS 一机难求。\nShadowrocket 领跑 iOS，Clash Verge Rev 领衔桌面端，FlClash 居 Android 第一并换用 Concord 内核。","inLanguage":"zh-CN","image":"/annual/2026/assets/brand/annual-share.jpg","publisher":{"@type":"Organization","name":"华润赢"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Report","name":"2026 翻墙年度报告","url":"https://huarun.win/annual/2026","description":"国内中转退潮，\n机场封端、跑路，\n自建成本上涨，VPS 一机难求。\nShadowrocket 领跑 iOS，Clash Verge Rev 领衔桌面端，FlClash 居 Android 第一并换用 Concord 内核。","inLanguage":"zh-CN","image":"/annual/2026/assets/brand/annual-share.jpg","publisher":{"@type":"Organization","name":"华润赢"}}</script>
 <style>/**
  * Swiper 14.5.0
  * Most modern mobile touch slider and framework with hardware accelerated transitions
@@ -114,11 +114,15 @@ h3{font-size:clamp(18px,1.55vw,26px);font-weight:570;margin:0 0 8px;letter-spaci
 .notes,.page .caption{font-size:13px;line-height:1.72;color:var(--dim)}
 .notes{margin-top:clamp(20px,3.4vh,54px)}
 .source{color:var(--accent)}
-article{padding:18px 0;border-top:1px solid var(--rule)}
+article{display:grid;grid-template-columns:var(--time-col,4.2em) minmax(0,1fr);column-gap:16px;padding:18px 0;border-top:1px solid var(--rule)}
 article:last-child{padding-bottom:0}
-article h3{display:inline}article time{margin-right:16px}
+article time{grid-column:1;grid-row:1 / span 2;align-self:center;text-align:center;white-space:nowrap}
+article:not(:has(p)) time{grid-row:1}
+article h3{grid-column:2;grid-row:1;margin:0}
+article p{grid-column:2;grid-row:2;margin:8px 0 0}
 article p:last-child{margin-bottom:0}
-#airport-exits article{padding:13px 0}#airport-exits article p{margin:6px 0 0}
+#airport-exits article{--time-col:5.4em;padding:15px 0}
+#airport-exits article p{margin:6px 0 0}
 .month,.word,.keyword,.transfer{font:italic clamp(56px,8vw,140px)/1.1 var(--serif);color:var(--accent);letter-spacing:-.055em;margin:0 0 22px}
 .month{font-size:clamp(100px,13vw,228px);line-height:.9}
 .month sup{font-size:.23em;margin-left:12px}
@@ -381,11 +385,10 @@ nav a{display:block;padding:11px 0;border-bottom:1px solid #ffffff29;font-size:1
  .split>div,.newcomers>div{width:100%}
  h2{font-size:34px;margin-bottom:12px}.page p{font-size:15px;line-height:1.7}
  .notes,.page .caption{font-size:12px;line-height:1.6}.notes{margin-top:18px}
- article{padding:14px 0}article h3{font-size:17px}
- #client-lock .split>div:first-child>p{display:none}
+ article{column-gap:12px;padding:14px 0}article h3{font-size:17px}article p{margin-top:6px}
+ #airport-exits article{--time-col:5em;padding:11px 0}
+ #airport-exits article p{margin-top:4px;font-size:14px;line-height:1.55}
  #archive article{padding-block:clamp(8px,2svh - 3px,14px)}
- #client-lock article{padding-block:10px}
- #client-lock article p{margin-top:4px;line-height:1.55}
  #ios-protocols .split{gap:12px}
  #ios-protocols .split>div:first-child{display:contents}
  #ios-protocols .split>div:first-child>div{width:100%}
@@ -484,6 +487,13 @@ html.height-compact .page.content-compact .caption{margin-block:4px}
 html.height-compact .page.content-compact .gallery img{max-height:24vh}
 html.height-compact .page.content-compact .archiveArt{margin-block:10px}
 @media(max-width:760px){
+ html.height-compact #airport-exits .eyebrow{margin-bottom:10px}
+ html.height-compact #airport-exits .split{gap:10px}
+ html.height-compact #airport-exits h2{font-size:28px;margin-bottom:4px}
+ html.height-compact #airport-exits .heading p{font-size:13px;line-height:1.45}
+ html.height-compact #airport-exits article{padding:8px 0}
+ html.height-compact #airport-exits article h3{font-size:15px}
+ html.height-compact #airport-exits article p{margin-top:3px;font-size:13px;line-height:1.45}
  html.height-compact .platform.content-compact .rows a{padding-block:2px}
  html.height-compact #ios-protocols .eyebrow{margin-bottom:10px}
  html.height-compact #ios-protocols .split{gap:6px}
@@ -593,7 +603,7 @@ h1 span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(1
 </head>
 <body>
 <header><a class="brand" href="https://huarun.win/"><img src="/annual/2026/assets/brand/huayun-icon.svg" width="28" height="28" alt="">华润赢</a>
-<div class="tools"><span id="folio">01 / 16</span>
+<div class="tools"><span id="folio">01 / 15</span>
 <button type="button" data-track="/annual/2026/assets/music/john-michel-allegretto-crescendo.mp3" id="music" hidden aria-label="播放背景音乐" title="播放背景音乐">
   <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
     <path d="M8 5.5 20 3v13h-2V8L10 9.7V18H8z"/>
@@ -612,7 +622,7 @@ h1 span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(1
   <button aria-label="关闭目录">关闭　×</button>
 </form>
 <div id="fullscreen-status" role="status"></div>
-<nav><a href="#cover">01　封面</a><div><strong>这一年的墙</strong><a href="#overview">02　翻墙的背后</a><a href="#transit">03　国内中转退潮</a><a href="#airport-exits">04　机场跑路</a><a href="#client-lock">05　年度关键词 · 机场封端</a><a href="#vps">06　自建成本上涨，VPS 一机难求</a></div><div><strong>这一年的工具</strong><a href="#ios">07　iOS 热度榜</a><a href="#android">08　Android 热度榜</a><a href="#windows">09　Windows 热度榜</a><a href="#macos">10　macOS 热度榜</a></div><div><strong>这一年的技术</strong><a href="#ios-protocols">11　iOS 客户端，集体补课</a><a href="#reality">12　RPRX 吐槽 REALITY 乱配</a></div><div><strong>这一年的人</strong><a href="#clash">13　Clash 正统之争</a><a href="#archive">14　归档与下架</a></div><div><strong>华润赢这一年</strong><a href="#thanks">15　致每一位翻墙贡献者</a><a href="#end">16　新的一年</a></div></nav>
+<nav><a href="#cover">01　封面</a><div><strong>这一年的墙</strong><a href="#overview">02　翻墙的背后</a><a href="#transit">03　国内中转退潮</a><a href="#airport-exits">04　机场封端与跑路</a><a href="#vps">05　自建成本上涨，VPS 一机难求</a></div><div><strong>这一年的工具</strong><a href="#ios">06　iOS 热度榜</a><a href="#android">07　Android 热度榜</a><a href="#windows">08　Windows 热度榜</a><a href="#macos">09　macOS 热度榜</a></div><div><strong>这一年的技术</strong><a href="#ios-protocols">10　iOS 客户端，集体补课</a><a href="#reality">11　RPRX 吐槽 REALITY 乱配</a></div><div><strong>这一年的人</strong><a href="#clash">12　Clash 正统之争</a><a href="#archive">13　归档与下架</a></div><div><strong>华润赢这一年</strong><a href="#thanks">14　致每一位翻墙贡献者</a><a href="#end">15　新的一年</a></div></nav>
 <div class="music-credit">
   <strong>背景音乐</strong>　贝多芬《第七交响曲》第二乐章 · 小快板<br>
   <a href="https://commons.wikimedia.org/wiki/File:JOHN_MICHEL_CELLO-BEETHOVEN_SYMPHONY_7_Allegretto.ogg" target="_blank" rel="noopener noreferrer">John Michel 录音</a>，节选 1:04–3:57，调整音量、淡入淡出并转为 MP3，沿用
@@ -672,14 +682,9 @@ h1 span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(1
       <div class="body"><div class="split"><div><div class="heading"><h2>国内中转退潮</h2><p>公网中转接连被拔，便宜的本地入口基本没了</p></div></div><div><article><time>04.02</time><h3>整段 IP 一起被拔</h3><p>机房直接按整段 IP 清退，连以前用过的旧线路也被翻出来查。</p></article><article><time>04.16</time><h3>改走海外中转或直连</h3><p>国内中转实在顶不住了，机场只好转去境外中转或者直连。</p></article><article><time>04.24</time><h3>宽带能连，移动流量老超时</h3><p>移动流量动不动就超时，切回宽带马上正常。</p></article></div></div></div></div>
       
     </section>
-<section id="airport-exits" class="page dusk" data-title="机场跑路" data-line="中转被拔、成本涨了，多家机场失联或亮起红灯" aria-label="机场跑路">
+<section id="airport-exits" class="page dusk" data-title="机场封端与跑路" data-line="有的不再给通用订阅，有的直接失联停运" aria-label="机场封端与跑路">
       <div class="inner"><div class="eyebrow">01　/　这一年的墙 <span>2026</span></div>
-      <div class="body"><div class="split"><div><div class="heading"><h2>机场跑路</h2><p>越到年底出事越多，连着多家机场被曝失联或有风险</p></div></div><div><article><time>02 月</time><h3>老牌机场也顶不住</h3><p>墙洞（DlerCloud）离线后换了名字，只恢复了一部分线路。</p></article><article><time>07 月</time><h3>官网和节点一起没了</h3><p>奈云、OKANC 这几家官网和节点同时失联。</p></article><article><time>10 月</time><h3>换去海外，成本扛不住</h3><p>EZYUN 宣布停运，走海外中转的成本越涨越高。</p></article><article><time>11—12 月</time><h3>年底接连出事</h3><p>多家机场被曝失联或有风险，有的节点全断还照常收钱，玩起了「软跑路」。</p></article></div></div></div></div>
-      
-    </section>
-<section id="client-lock" class="page ocean" data-title="年度关键词 · 机场封端" data-line="越来越多机场不让用通用客户端了" aria-label="年度关键词 · 机场封端">
-      <div class="inner"><div class="eyebrow">01　/　这一年的墙 <span>2026</span></div>
-      <div class="body"><div class="split"><div><div class="keyword">机场封端</div><div class="heading"><h2>不再给通用订阅</h2><p>好线路只留给自家 App，第三方客户端越来越难用</p></div></div><div><article><time>做法</time><h3>专版取代通用订阅</h3><p>只给自家 App，安装包和更新来源都很难自己核对。</p></article><article><time>权限</time><h3>要的权限和信息更多</h3><p>设备信息、剪贴板和账号凭据都在专版手里，用起来总得留个心眼。</p></article><article><time>黑盒</time><h3>关起门来不好查</h3><p>换不了开源客户端，后台到底收了什么、传了什么，外头看不见。</p></article></div></div></div></div>
+      <div class="body"><div class="split"><div><div class="heading"><h2>机场封端与跑路</h2><p>中转被拔、成本上涨，有的封端，有的干脆跑路</p></div></div><div><article><time>封端</time><h3>不再给通用订阅</h3><p>好线路只留给自家 App，安装包改了啥无从核对。</p></article><article><time>黑盒</time><h3>权限要得多</h3><p>账号、剪贴板和设备信息都在专版手里，收集了啥、下发了啥，谁也不知道。</p></article><article><time>02—10 月</time><h3>老牌换名，几家直接没了</h3><p>墙洞换名只恢复一部分，奈云、OKANC 失联，EZYUN 也停了。</p></article><article><time>11—12 月</time><h3>越到年底，出事越多</h3><p>多家接连失联，有的节点全断还照常收钱，玩起了「软跑路」。</p></article></div></div></div></div>
       
     </section>
 <section id="vps" class="page space" data-title="自建成本上涨，VPS 一机难求" data-line="低价套餐难抢，买同款也得多花钱" aria-label="自建成本上涨，VPS 一机难求">
@@ -1314,7 +1319,7 @@ const legacyPages = location.protocol === 'file:' || ['huarun.win','huarunwin.gi
 const legacyIds = new Map([
   ['top','ios'], ['github','ios'], ['growth','ios'],
   ['numbers','overview'], ['spring','transit'], ['alerts','airport-exits'],
-  ['choice','client-lock'], ['reality-safety','reality'], ['voices','clash'], ['farewell','archive'],
+  ['choice','airport-exits'], ['client-lock','airport-exits'], ['reality-safety','reality'], ['voices','clash'], ['farewell','archive'],
   ['timeline','overview'], ['timeline-2','overview']
 ]);
 function indexFromHash(hash) {
@@ -2292,7 +2297,8 @@ function drawArticlesCard(ctx,articles,x,y,w,h,accent,{credit='',pillTags=false,
     if(tw>maxTagW) maxTagW=tw;
     return {date,head,desc};
   });
-  const headX=x+40+Math.max(pillTags?86:96,Math.ceil(maxTagW)+26);
+  const tagColW=Math.max(pillTags?86:96,Math.ceil(maxTagW)+26);
+  const headX=x+40+tagColW;
   const headMaxW=x+w-40-headX;
   items.forEach(({date,head,desc},i)=>{
     const slotTop=y+padTop+i*step;
@@ -2303,31 +2309,36 @@ function drawArticlesCard(ctx,articles,x,y,w,h,accent,{credit='',pillTags=false,
     const descSize=compact?20:22;
     const descLineH=compact?28:32;
     ctx.font='400 '+descSize+'px '+posterFontSans;
-    const descLines=desc?wrapText(ctx,desc,w-80,2):[];
+    const descLines=desc?wrapText(ctx,desc,headMaxW,3):[];
     const headSize=compact?25:28;
     const blockH=headSize+(descLines.length?(compact?12:16)+(descLines.length-1)*descLineH+descSize:0);
     const topOfBlock=slotTop+(step-blockH)/2;
     const headBaseY=topOfBlock+headSize-3;
+    const midY=topOfBlock+blockH/2;
+    const tagCenterX=x+40+(tagColW-24)/2;
     if(pillTags && date){
       ctx.font='600 18px '+posterFontSans;
       const pw=Math.max(66,Math.ceil(ctx.measureText(date).width)+26);
-      const ph=32, py=headBaseY-24;
+      const ph=32, py=midY-ph/2;
       ctx.fillStyle=accent+'22';
-      ctx.beginPath();ctx.roundRect(x+40,py,pw,ph,999);ctx.fill();
+      ctx.beginPath();ctx.roundRect(tagCenterX-pw/2,py,pw,ph,999);ctx.fill();
       ctx.strokeStyle=accent+'66';ctx.lineWidth=1.2;ctx.stroke();
       ctx.fillStyle=accent;ctx.textAlign='center';
-      ctx.fillText(date,x+40+pw/2,py+22);
+      ctx.fillText(date,tagCenterX,py+22);
       ctx.textAlign='left';
     } else {
-      ctx.fillStyle=accent;ctx.font='600 '+(compact?19:21)+'px '+posterFontMono;
-      ctx.fillText(date,x+40,headBaseY-1);
+      const dateSize=compact?19:21;
+      ctx.fillStyle=accent;ctx.font='600 '+dateSize+'px '+posterFontMono;
+      ctx.textAlign='center';
+      ctx.fillText(date,tagCenterX,midY+dateSize*0.35);
+      ctx.textAlign='left';
     }
     ctx.fillStyle='#fff6e5';ctx.font='600 '+headSize+'px '+posterFontSans;
     ctx.fillText(head,headX,headBaseY,headMaxW);
     if(descLines.length){
       ctx.fillStyle='#b8cfd3';ctx.font='400 '+descSize+'px '+posterFontSans;
       const descStartY=headBaseY+(compact?34:40);
-      descLines.forEach((ln,j)=>ctx.fillText(ln,x+40,descStartY+j*descLineH));
+      descLines.forEach((ln,j)=>ctx.fillText(ln,headX,descStartY+j*descLineH));
     }
   });
   if(credit){
@@ -2599,7 +2610,7 @@ function drawSectionCard(ctx,selected,accent,canDrawImg,topY,rows){
   }
   if(articles.length){
     const credit=selected.querySelector('.credit')?.textContent.replace(' ↗','')||'';
-    drawArticlesCard(ctx,articles,x,cardY,w,cardH,accent,{credit,pillTags:selected.id==='client-lock'});
+    drawArticlesCard(ctx,articles,x,cardY,w,cardH,accent,{credit});
   }
 }
 async function openPoster(targetIndex){
