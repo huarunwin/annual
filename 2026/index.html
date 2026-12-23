@@ -80,7 +80,14 @@ h1,h2{font-family:Georgia,"Songti SC","STSong",serif;font-weight:500}
 body{margin:0;overflow-wrap:anywhere}
 .tools,.actions{display:flex;align-items:center;gap:24px}
 #music:not([hidden]){display:grid;place-items:center;width:44px;height:44px;margin-inline:-11px}
-#music:not(.playing) svg:first-child,#music.playing svg:last-child{display:none}
+.equalizer{display:flex;align-items:center;gap:2px;height:20px}
+.equalizer i{width:2px;height:6px;border-radius:2px;background:currentColor}
+.equalizer i:nth-child(2){height:14px;animation-delay:-.45s}
+.equalizer i:nth-child(3){height:19px;animation-delay:-.15s}
+.equalizer i:nth-child(4){height:12px;animation-delay:-.6s}
+.equalizer i:nth-child(5){height:8px;animation-delay:-.3s}
+#music:not(.playing) i{width:1px;transform:scaleY(.6)}
+#music:focus-visible .equalizer{box-shadow:0 0 0 4px var(--ink),0 0 0 5px var(--gold)}
 #music.playing,.music-credit strong,.music-credit a{color:var(--gold)}
 #music-status{position:absolute;top:100%;right:6vw;font-size:13px}
 #music-status:not(:empty){background:#0b242d;padding:8px 12px;border-radius:8px}
@@ -308,6 +315,10 @@ nav a{display:block;padding:11px 0;border-bottom:1px solid #ffffff29;font-size:1
 #person #person-link{display:inline-flex;align-items:center;padding:8px 16px;border-radius:999px;background:var(--gold);color:#071820;font-size:13px;font-weight:600;white-space:nowrap;transition:filter .2s}
 #person #person-link:hover{color:#071820;filter:brightness(1.06)}
 @media (prefers-reduced-motion:no-preference){
+ #music.playing i{animation-name:music-bar;animation-duration:.85s;animation-iteration-count:infinite;animation-timing-function:ease-in-out}
+ #music.loading .equalizer{animation:music-loading 1.4s ease-in-out infinite}
+ @keyframes music-bar{50%{transform:scaleY(.3)}}
+ @keyframes music-loading{50%{opacity:.45}}
  #cover:not([inert]) .start-reading svg{animation:reading-hint 2.4s ease-in-out infinite}
  @keyframes reading-hint{50%{transform:translateY(5px)}}
  /* Keep the incoming text at its first keyframe until the observer runs. */
@@ -605,13 +616,7 @@ h1 span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(1
 <header><a class="brand" href="https://huarun.win/"><img src="/annual/2026/assets/brand/huayun-icon.svg" width="28" height="28" alt="">华润赢</a>
 <div class="tools"><span id="folio">01 / 15</span>
 <button type="button" data-track="/annual/2026/assets/music/john-michel-allegretto-crescendo.mp3" id="music" hidden aria-label="播放背景音乐" title="播放背景音乐">
-  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-    <path d="M8 5.5 20 3v13h-2V8L10 9.7V18H8z"/>
-    <ellipse cx="6.5" cy="18" rx="3.5" ry="2.8"/><ellipse cx="16.5" cy="16" rx="3.5" ry="2.8"/>
-  </svg>
-  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="M4 9v6h4l5 4V5L8 9z"/><path d="m17 9 4 6"/><path d="m21 9-4 6"/>
-  </svg>
+  <span class="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
 </button>
 <span id="music-status" role="status"></span>
 <button id="share">分享</button><button id="menu" aria-label="打开章节目录" aria-controls="contents" aria-expanded="false">目录　☰</button></div></header>
@@ -1359,15 +1364,46 @@ function musicTrackUrl() {
   const path = music.dataset.track;
   return location.protocol === 'file:' ? path.slice('/annual/2026/'.length) : path;
 }
-function updateMusic() {
-  const playing = !soundtrack.paused;
-  if (playing) {
-    autoMusicPending = false;
-    disarmAutoMusic();
-    if (musicStatus.textContent) showMusicStatus('');
+const musicVolume = 0.20;
+let musicMuted = false;
+let musicLoading = false;
+let resumeMusic = false;
+let fadeFrame;
+function stopFade() {
+  if (fadeFrame !== undefined) cancelAnimationFrame(fadeFrame);
+  fadeFrame = undefined;
+}
+// Some mobile browsers only allow the device volume controls.
+function setMusicVolume(value) {
+  try {
+    soundtrack.volume = value;
+    return Math.abs(soundtrack.volume - value) < 0.0001;
+  } catch {
+    return false;
   }
+}
+function fadeMusic(duration) {
+  stopFade();
+  const from = soundtrack.volume;
+  const target = musicMuted ? 0 : musicVolume;
+  const start = performance.now();
+  function step(now) {
+    const fraction = Math.max(0, Math.min(1, (now - start) / duration));
+    if (from !== target && setMusicVolume(from + (target - from) * fraction) && fraction < 1) {
+      fadeFrame = requestAnimationFrame(step);
+    } else {
+      fadeFrame = undefined;
+      soundtrack.muted = musicMuted;
+    }
+  }
+  if (!musicMuted) soundtrack.muted = false;
+  step(start);
+}
+function updateMusic() {
+  const playing = !soundtrack.paused && !musicMuted && !musicLoading;
   music.classList.toggle('playing', playing);
-  music.title = playing ? '暂停背景音乐' : '播放背景音乐';
+  music.classList.toggle('loading', musicLoading && !musicMuted);
+  music.title = soundtrack.paused ? '播放背景音乐' : musicMuted ? '取消背景音乐静音' : '静音背景音乐';
   music.setAttribute('aria-label', music.title);
 }
 function showMusicStatus(message) {
@@ -1376,35 +1412,49 @@ function showMusicStatus(message) {
   if (message) musicTimer = setTimeout(() => showMusicStatus(''), 3500);
 }
 function musicFailed() {
+  musicLoading = false;
+  stopFade();
   musicWanted = false;
   soundtrack.pause();
   updateMusic();
   if (!musicSilentFailure) showMusicStatus('音乐加载失败，请重试');
 }
 function prepareMusic() {
-  soundtrack.volume = 0.20;
   if (!soundtrack.hasAttribute('src') || soundtrack.error) {
     soundtrack.preload = 'auto';
     soundtrack.setAttribute('src', musicTrackUrl());
     soundtrack.load();
   }
 }
-function pauseMusic(byUser = false) {
+function suspendMusic() {
+  if (!soundtrack.paused) resumeMusic = true;
   musicWanted = false;
-  if (byUser || !soundtrack.paused) {
-    autoMusicPending = false;
-    disarmAutoMusic();
-  }
+  stopFade();
+  soundtrack.muted = musicMuted;
   soundtrack.pause();
 }
+function restoreMusic() {
+  if (document.hidden) return;
+  if (resumeMusic || (autoMusicPending && soundtrack.readyState >= 3 && soundtrack.paused)) {
+    resumeMusic = false;
+    playMusic({silent: true});
+  }
+}
 function handleMusicError(error, silent, hintOnBlock) {
-  if (!error || error.name === 'AbortError' || soundtrack.error) return false;
+  if (!error || soundtrack.error || !soundtrack.paused) return false;
+  musicLoading = false;
+  updateMusic();
+  if (error.name === 'AbortError') return false;
   if (error.name === 'NotAllowedError') {
     musicWanted = false;
-    if (!silent) showMusicStatus('点击右上角音符播放背景音乐');
+    if (!autoMusicPending) {
+      autoMusicPending = true;
+      armMusicGestures();
+    }
+    if (!silent) showMusicStatus('点击右上角音乐按钮播放背景音乐');
     else if (hintOnBlock && !autoMusicHinted) {
       autoMusicHinted = true;
-      showMusicStatus('点击右上角音符播放背景音乐');
+      showMusicStatus('点击右上角音乐按钮播放背景音乐');
     }
     return false;
   }
@@ -1417,18 +1467,20 @@ function handleMusicError(error, silent, hintOnBlock) {
   return false;
 }
 function playMusic({silent = false, hintOnBlock = false} = {}) {
-  if (!soundtrack.paused) {
-    autoMusicPending = false;
-    disarmAutoMusic();
-    return Promise.resolve(true);
-  }
+  if (!soundtrack.paused) return Promise.resolve(true);
   musicSilentFailure = silent;
   if (!silent) showMusicStatus('');
   prepareMusic();
   if (document.hidden) return Promise.resolve(false);
   musicWanted = true;
+  musicLoading = true;
+  updateMusic();
+  stopFade();
+  setMusicVolume(0);
+  soundtrack.muted = musicMuted;
   try {
     const attempt = soundtrack.play();
+    updateMusic();
     return Promise.resolve(attempt).then(() => {
       if (!musicWanted || document.hidden) {
         soundtrack.pause();
@@ -1436,6 +1488,7 @@ function playMusic({silent = false, hintOnBlock = false} = {}) {
       }
       autoMusicPending = false;
       disarmAutoMusic();
+      if (!musicMuted) fadeMusic(1500);
       return true;
     }, error => handleMusicError(error, silent, hintOnBlock));
   } catch (error) {
@@ -1475,35 +1528,45 @@ function startAutoMusic() {
   if (!autoMusicPending) return;
   soundtrack.addEventListener('canplay', onAutoMusicCanPlay, {once: true});
   document.addEventListener('WeixinJSBridgeReady', tryWeixinAutoMusic, {once: true});
-  for (const name of musicUnlockEvents) {
-    document.addEventListener(name, unlockAutoMusic, {capture: true, passive: true});
-  }
+  armMusicGestures();
   prepareMusic();
   if (!document.hidden) {
     if (globalThis.WeixinJSBridge?.invoke) tryWeixinAutoMusic();
     else if (soundtrack.readyState >= 3) onAutoMusicCanPlay();
   }
 }
-soundtrack.onplay = soundtrack.onpause = updateMusic;
+function armMusicGestures() {
+  for (const name of musicUnlockEvents) {
+    document.addEventListener(name, unlockAutoMusic, {capture: true, passive: true});
+  }
+}
+soundtrack.onwaiting = () => {
+  musicLoading = !soundtrack.paused;
+  updateMusic();
+};
+soundtrack.onplaying = soundtrack.onpause = () => {
+  musicLoading = false;
+  if (!soundtrack.paused && musicStatus.textContent) showMusicStatus('');
+  updateMusic();
+};
 soundtrack.onerror = musicFailed;
 music.hidden = false;
-music.onclick = () => toggleMusic();
-function toggleMusic() {
-  if (!soundtrack.paused) {
-    pauseMusic(true);
-    return Promise.resolve(false);
+music.onclick = () => {
+  if (soundtrack.paused) {
+    musicMuted = false;
+    return playMusic();
   }
-  return playMusic({silent: false});
-}
+  musicMuted = !musicMuted;
+  fadeMusic(musicMuted ? 300 : 500);
+  updateMusic();
+};
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden) {
-    pauseMusic(false);
-  } else if (autoMusicPending && soundtrack.readyState >= 3 && soundtrack.paused) {
-    playMusic({silent: true});
-  }
+  if (document.hidden) suspendMusic();
+  else restoreMusic();
 });
-addEventListener('pagehide', () => {
-  pauseMusic(false);
+addEventListener('pagehide', suspendMusic);
+addEventListener('pageshow', event => {
+  if (event.persisted) restoreMusic();
 });
 
 const contents = document.querySelector('dialog');
